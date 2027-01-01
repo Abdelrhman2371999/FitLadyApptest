@@ -4,7 +4,7 @@ Exercise photos are bundled from Wikimedia Commons and downloaded during the
 GitHub Actions build (`.github/workflows/build-apk.yml`). Each source retains
 its original license; see the linked file page for attribution/license
 details. The workflow verifies every download is a real image (not a broken
-link/HTML error page) and fails the build instead of shipping a blank image
+link/HTML error page) and uses the built-in illustration instead of a blank image
 if a source ever moves.
 
 - Bench press — CC0: https://commons.wikimedia.org/wiki/File:Bench_press.webp

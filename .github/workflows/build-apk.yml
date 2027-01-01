@@ -34,7 +34,20 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      # Photos change rarely, so reuse the last download
+      - name: Restore cached photos
+        id: photos
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/src/main/assets/www/photos/*.jpg
+            app/src/main/assets/www/photos/*.png
+            app/src/main/assets/www/photos/*.webp
+          key: photos-${{ hashFiles('.github/workflows/build-apk.yml') }}
+
       - name: Download bundled real exercise photos
+        if: steps.photos.outputs.cache-hit != 'true'
+        timeout-minutes: 8
         shell: bash
         run: |
           set -euo pipefail
@@ -46,7 +59,8 @@ jobs:
           # HTML error/404 page). Returns non-zero on any failure.
           try_fetch() {
             local file="$1" tmp="$2"
-            if curl -L --fail --retry 3 --retry-delay 2 -sS \
+            if curl -L --fail --connect-timeout 10 --max-time 40 --retry 1 --retry-max-time 40 -sS \
+                 -A "IronAscentBuild/1.0 (https://github.com/${GITHUB_REPOSITORY})" \
                  "https://commons.wikimedia.org/wiki/Special:FilePath/${file}" \
                  -o "$tmp" 2>/dev/null; then
               if file --mime-type -b "$tmp" | grep -q '^image/'; then return 0; fi
@@ -56,8 +70,8 @@ jobs:
           }
 
           # download OUT_FILENAME CANDIDATE_FILE [CANDIDATE_FILE...]
-          # Tries each literal Commons filename in order. Fails the build
-          # loudly instead of silently shipping a broken/empty image.
+          # Tries each literal Commons filename in order. If none works, the
+          # app shows its built-in illustration, so the build continues.
           download() {
             local out="$1"; shift
             local tmp="$DIR/.tmp-$out"
@@ -66,8 +80,8 @@ jobs:
               if try_fetch "$file" "$tmp"; then ok=1; break; fi
             done
             if [ "$ok" -ne 1 ]; then
-              echo "::error::Failed to download a valid image for $out (tried: $*)"
-              exit 1
+              echo "::warning::Using the built-in illustration, failed to download a valid image for $out (tried: $*)"
+              return 0
             fi
             mv "$tmp" "$DIR/$out"
           }
@@ -88,7 +102,8 @@ jobs:
             if [ "$ok" -ne 1 ] && [ -n "$category" ]; then
               echo "⚠️  Named sources for $out failed — asking Commons API for live files in Category:$category ..."
               local titles
-              titles=$(curl -sS --fail \
+              titles=$(curl -sS --fail --max-time 30 \
+                -A "IronAscentBuild/1.0 (https://github.com/${GITHUB_REPOSITORY})" \
                 "https://commons.wikimedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:${category// /%20}&cmtype=file&cmlimit=10&format=json" \
                 2>/dev/null \
                 | grep -o '"title":"File:[^"]*\.\(jpg\|jpeg\|png\|webp\|JPG\|JPEG\|PNG\)"' \
@@ -101,8 +116,8 @@ jobs:
               done <<< "$titles"
             fi
             if [ "$ok" -ne 1 ]; then
-              echo "::error::Failed to download a valid image for $out (tried: $* / Category:$category)"
-              exit 1
+              echo "::warning::Using the built-in illustration, failed to download a valid image for $out (tried: $* / Category:$category)"
+              return 0
             fi
             mv "$tmp" "$DIR/$out"
           }
