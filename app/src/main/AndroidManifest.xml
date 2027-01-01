@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <application android:theme="@style/Theme.IronAscent" android:label="IRON ASCENT" android:icon="@drawable/iron_ascent_icon" android:roundIcon="@drawable/iron_ascent_icon" android:usesCleartextTraffic="false" android:allowBackup="true" android:supportsRtl="true">
+    <application android:theme="@style/Theme.IronAscent" android:label="IRON ASCENT" android:icon="@drawable/iron_ascent_icon" android:roundIcon="@drawable/iron_ascent_icon" android:usesCleartextTraffic="false" android:allowBackup="false" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
