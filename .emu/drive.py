@@ -14,7 +14,7 @@ def nodes():
     return r
 def tap(b): sh(f'shell input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(1.5)
 def find(t,cls=None):
-    for x in nodes():
+    for x in sorted(nodes(),key=lambda x:(x[0]!=t,x[1]!='Button')):
         if t in x[0] and x[2][2]>x[2][0] and x[2][3]>x[2][1] and (not cls or x[1]==cls): return x
 def click(t,cls=None,scroll=8):
     for i in range(scroll+1):
@@ -27,7 +27,7 @@ def shot(name):
 def top(): return 'com.ironascent.app' in sh('shell dumpsys activity activities | grep -m1 topResumedActivity')
 sh('root'); time.sleep(4); sh('wait-for-device')
 print(sh('install -r app.apk')); sh('logcat -c'); sh(f'shell am start -n {PKG}/.MainActivity'); time.sleep(12)
-shot('permission'); click('Allow',scroll=0); shot('onboarding')
+shot('permission'); [tap(x[2]) for x in nodes() if x[0]=='Allow']; time.sleep(2); shot('onboarding')
 ed=[x for x in nodes() if x[1]=='EditText']; print('fields',[(x[0],x[2]) for x in ed])
 def fill(x,v): tap(x[2]); sh(f'shell input text {v}'); time.sleep(.7)
 fill(ed[0],'Ahmed'); shot('keyboard'); sh('shell input keyevent 111')
