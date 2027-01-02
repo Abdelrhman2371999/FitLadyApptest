@@ -1,0 +1,33 @@
+Performing Streamed Install
+Success
+
+fields [('', [89, 1083, 992, 1217]), ('25', [553, 1485, 992, 1619]), ('60', [89, 1692, 530, 1829]), ('', [89, 1899, 992, 2099]), ('175', [553, 2191, 992, 2325]), ('70', [89, 2191, 530, 2325]), ('اختياري', [0, 0, 0, 0]), ('اختياري', [0, 0, 0, 0]), ('اختياري', [0, 0, 0, 0]), ('نوم أمس بالساعات', [0, 0, 0, 0]), ('', [0, 0, 0, 0]), ('', [94, 582, 987, 718]), ('العمر', [551, 857, 987, 994]), ('الطول سم', [94, 857, 530, 994]), ('الوزن كجم', [551, 1012, 987, 1149])]
+tap التالي
+tap التالي
+NOT FOUND اعتماد الخطة ['IRON ASCENT — Fitness', '🔥 IRON ASCENT', 'Welcome 👋', '٠٧:٣٨ م', 'السبت، ٢ يناير', 'جهّز ملفك الشخصي للبدء', 'OFFLINE', '--', 'البداية', '--', 'الحالي', '🏆 0', 'البادجات', '🔥 0W', 'أسابيع متتالية', '👋 أهلاً بك في IRON ASCENT', 'سجل بياناتك مرة واحدة. تُحفظ على جهازك ويمكنك تعديلها لاحقًا.', 'الاسم / Name', 'النوع / Gender', 'اختر...', 'الهدف / Goal', 'اختر...', 'العمر / Age', '25', 'الخبرة / Experience', 'مبتدئ', 'الأدوات / Equipment', 'جيم كامل', 'مدة الحصة / Minutes', '60', 'إصابات أو آلام / Injuries (اختياري)', 'الطول / Height (cm)', '175', 'الوزن الحالي / Weight (kg)', '70', 'BMI: --', 'أيام التدريب / Training days (اختر 5 أيام على الأقل)', 'السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'تم اختيار 5 أيام ✅', 'موعد التمرين اليومي / Daily workout time', '18:00', '🔔 تفعيل التنبيه / Enable', 'InBody اختياري / Optional', 'Body fat %', 'اختياري', 'Skeletal muscle mass (kg)', 'اختياري', 'Visceral fat level', 'اختياري', 'حفظ البيانات', '🎯 خطتك المقترحة', '--', 'هتظهر هنا خطتك في التمرين والأكل والمياه بمجرد ما تحفظ بياناتك.', '🏆 Badges']
+tap حسابي
+in app True
+after back 1 (expect True) False
+NOT FOUND الأكل ['Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail', 'Google', 'IRON ASCENT', 'Maps', 'Messages', 'Phone', 'Photos', 'Safety', 'Settings', 'TMoble', 'YouTube', 'YT Music', 'YouTube', 'Settings', 'Photos', 'Gmail', 'All apps', 'Search', 'Google app', 'Search web and more', 'Voice search', 'Google Lens', 'Home']
+NOT FOUND تفعيل كل ['Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail', 'Google', 'IRON ASCENT', 'Maps', 'Messages', 'Phone', 'Photos', 'Safety', 'Settings', 'TMoble', 'YouTube', 'YT Music', 'YouTube', 'Settings', 'Photos', 'Gmail', 'All apps', 'Search', 'Google app', 'Search web and more', 'Voice search', 'Google Lens', 'Home']
+alarms mention 0
+
+
+Broadcasting: Intent { flg=0x400000 cmp=com.ironascent.app/.MealReminderReceiver (has extras) }
+Broadcast completed: result=0
+
+NOT FOUND حسابي ['Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail', 'Google', 'IRON ASCENT', 'Maps', 'Messages', 'Phone', 'Photos', 'Safety', 'Settings', 'TMoble', 'YouTube', 'YT Music', 'YouTube', 'Settings', 'Photos', 'Gmail', 'All apps', 'Search', 'Google app', 'Search web and more', 'Voice search', 'Google Lens', 'Home']
+NOT FOUND حفظ نسخة مشفرة ['Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail', 'Google', 'IRON ASCENT', 'Maps', 'Messages', 'Phone', 'Photos', 'Safety', 'Settings', 'TMoble', 'YouTube', 'YT Music', 'YouTube', 'Settings', 'Photos', 'Gmail', 'All apps', 'Search', 'Google app', 'Search web and more', 'Voice search', 'Google Lens', 'Home']
+NOT FOUND OK ['Search on Google', 'Search on Google', 'Search on YouTube', 'Search on YouTube', 'Search on Maps', 'Search on Maps', 'Search on Play Store', 'Search on Play Store', 'Search on Settings', 'Search on Settings', 'Search on Contacts', 'Search on Contacts', 'Learn more about search on your device', 'Search settings', 'Search', 'Google app', 'correcthorse', 'Clear search box', 'Home']
+NOT FOUND SAVE ['Search on Google', 'Search on Google', 'Search on YouTube', 'Search on YouTube', 'Search on Maps', 'Search on Maps', 'Search on Play Store', 'Search on Play Store', 'Search on Settings', 'Search on Settings', 'Search on Contacts', 'Search on Contacts', 'Learn more about search on your device', 'Search settings', 'Search', 'Google app', 'correcthorse', 'Clear search box', 'Home']
+NOT FOUND Save ['Search on Google', 'Search on Google', 'Search on YouTube', 'Search on YouTube', 'Search on Maps', 'Search on Maps', 'Search on Play Store', 'Search on Play Store', 'Search on Settings', 'Search on Settings', 'Search on Contacts', 'Search on Contacts', 'Learn more about search on your device', 'Search settings', 'Search', 'Google app', 'correcthorse', 'Clear search box', 'Home']
+files /sdcard/Documents:
+total 0
+
+/sdcard/Download:
+total 0
+
+back in app False
+after 2 backs (expect False) False
+CRASHES: 
+JS: 

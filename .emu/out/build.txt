@@ -1,0 +1,73 @@
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/FitLadyApptest/FitLadyApptest/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798918453688.json
+[Incubating] Problems report is available at: file:///home/runner/work/FitLadyApptest/FitLadyApptest/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 20s
+42 actionable tasks: 42 executed
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798918474207.json
+[Incubating] Problems report is available at: file:///home/runner/work/FitLadyApptest/FitLadyApptest/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8s
+38 actionable tasks: 38 executed
+-rw-r--r-- 1 runner runner 2471848 Jan  2 19:34 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner 2453180 Jan  2 19:34 app/build/outputs/apk/release/app-release.apk
+Signer #1 certificate DN: CN=t
+Signer #1 certificate SHA-256 digest: d27399975dd7204827d9addb3d61c0eb9cdb8aa3d0144314b29bd6dfe9e36857
+Signer #1 certificate SHA-1 digest: 85ecb241d47ea99563c6625bea96043fc59cd064
+Signer #1 certificate MD5 digest: ecbc87f9141dcb4878c4d426a6ce3178
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/version-control-info.textproto not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
