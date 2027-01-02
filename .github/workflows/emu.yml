@@ -1,0 +1,41 @@
+name: Temporary emulator check
+on: { push: { branches: [test-3.1, test-2.2.1] } }
+permissions: { contents: write }
+jobs:
+  emu:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v6
+        with: { gradle-version: '8.11.1' }
+      - run: |
+          mkdir -p .emu/out
+          keytool -genkeypair -keystore /tmp/k.jks -alias ironascent -keyalg RSA -keysize 2048 -validity 30 -dname CN=t -storepass testtest -keypass testtest
+          gradle --no-daemon :app:lintDebug :app:assembleDebug 2>&1 | tail -60 | tee .emu/out/build.txt
+          SIGNING_KEYSTORE=/tmp/k.jks SIGNING_PASSWORD=testtest gradle --no-daemon :app:assembleRelease 2>&1 | tail -5 | tee -a .emu/out/build.txt
+          cp app/build/reports/lint-results-debug.txt .emu/out/lint.txt || true
+          ls -la app/build/outputs/apk/*/*.apk | tee -a .emu/out/build.txt
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs app/build/outputs/apk/release/*.apk | tee -a .emu/out/build.txt || true
+          cp app/build/outputs/apk/debug/app-debug.apk app.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 -u .emu/drive.py 2>&1 | tee .emu/out/log.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .emu/out; git commit -qm "emulator result"; git push -f origin HEAD:refs/heads/emu-result
