@@ -10,7 +10,7 @@ An Arabic-first Android app for workouts, nutrition and progress tracking. The m
 
 Version 3.1.0. See the [changelog](CHANGELOG.md).
 
-> **Version 4 is out.** It is a new app with programs, 93 exercises and a food log. See [IRON_ASCENT_APP](https://github.com/Abdelrhman2371999/IRON_ASCENT_APP).
+> **Version 4** is a separate app and is not in this repository.
 
 ## Features
 
