@@ -1,5 +1,40 @@
 plugins { id 'com.android.application' }
 
-android { namespace 'com.ironascent.app'; compileSdk 35
-    defaultConfig { applicationId 'com.ironascent.app'; minSdk 23; targetSdk 35; versionCode 10; versionName '3.0.0' }
+// The signing key is not in this repository. See SIGNING.md
+def keystorePath = System.getenv('SIGNING_KEYSTORE')
+
+android {
+    namespace 'com.ironascent.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.ironascent.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 11
+        versionName '3.1.0'
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('SIGNING_PASSWORD')
+                keyAlias 'ironascent'
+                keyPassword System.getenv('SIGNING_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath) signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds false
+    }
 }

@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#090d12">
 <title>IRON ASCENT — Fitness</title>
 <style>
 :root{--bg:#090d12;--card:#121821;--card2:#19222d;--text:#f5f7fa;--muted:#9eabb9;--accent:#ff7a18;--green:#39d98a;--line:#293544;--danger:#ff5c5c;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"SF Arabic",Tahoma,Arial,sans-serif;line-height:1.55;overscroll-behavior-y:none}
@@ -27,9 +28,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"
 .herowrap{padding:14px 16px 0}
 .hero{background:linear-gradient(135deg,#1b2633,#10151c);border:1px solid var(--line);border-radius:20px;padding:16px}
 .hero .sub{color:var(--muted);font-size:12.5px}.offline-badge{display:inline-block;margin-right:6px;padding:3px 7px;border-radius:999px;background:#253141;color:#39d98a;font-size:10px;font-weight:800;letter-spacing:.5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 6px;text-align:center}
-.stat b{font-size:16px;display:block}.stat span{font-size:10.5px;color:var(--muted)}
+.stat b{font-size:clamp(12px,3.8vw,15px);display:block;white-space:nowrap}.stat span{font-size:10.5px;color:var(--muted)}
 
 /* Content area — scrolls, leaves room for bottom nav */
 .content{flex:1;padding:14px 16px calc(90px + var(--safe-bottom))}
@@ -47,7 +48,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"
 .exercise{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 .ex-top{display:flex;gap:10px;align-items:center}
 .check{accent-color:var(--green);transform:scale(1.25);width:20px;height:20px}
-.sets{margin-right:auto;color:var(--accent);font-weight:bold;white-space:nowrap;font-size:13px}
+.sets{direction:ltr;margin-inline-start:auto;color:var(--accent);font-weight:bold;white-space:nowrap;font-size:13px}
 .split-media{width:100%;height:190px;object-fit:cover;border-radius:14px;margin:4px 0 14px;background:#0d1218;border:1px solid var(--line)}
 .ex-img{width:100%;height:170px;object-fit:cover;border-radius:11px;margin-top:10px;background:#0d1218}
 .ex-video{width:100%;height:190px;object-fit:cover;border-radius:11px;margin-top:10px;background:#0d1218;border:1px solid var(--line)}
@@ -106,13 +107,15 @@ th{color:var(--muted);font-weight:600}
 .lightbox img{max-width:100%;max-height:70vh;border-radius:14px;border:1px solid var(--line);object-fit:contain;background:#0d1218}
 .lightbox .lb-title{text-align:center;font-weight:800}
 .lightbox .lb-close{position:absolute;top:calc(16px + var(--safe-top));left:16px;background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
-.ex-img{cursor:zoom-in}
+.ex-img{cursor:zoom-in;object-fit:contain;background:#fff}.ex-img[src$=".svg"]{object-fit:cover;background:#0d1218}
+.ex-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.photo-grid figure{margin:0}
 
 /* ===== confetti ===== */
 .confetti-piece{position:fixed;top:-20px;z-index:70;border-radius:2px;pointer-events:none;animation:confetti-fall linear forwards}
 @keyframes confetti-fall{to{transform:translateY(110vh) rotate(540deg);opacity:.3}}
-.toast{position:fixed;left:50%;top:calc(14px + var(--safe-top));transform:translateX(-50%) translateY(-140%);background:var(--green);color:#08120d;font-weight:800;padding:10px 18px;border-radius:999px;z-index:80;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s ease;white-space:nowrap}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;top:calc(14px + var(--safe-top));transform:translateX(-50%) translateY(-140%);background:var(--green);color:#08120d;font-weight:800;padding:10px 18px;border-radius:999px;z-index:80;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s ease,opacity .35s;opacity:0;pointer-events:none;max-width:92vw;width:max-content;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Bottom navigation bar — app-style */
 .bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:30}
@@ -152,7 +155,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 4px 10px}
         <div class="stat"><b id="startWeightStat">--</b><span>البداية</span></div>
         <div class="stat"><b id="currentWeightStat">--</b><span>الحالي</span></div>
         <div class="stat"><b id="badgeStat">🏆 0</b><span>البادجات</span></div>
-        <div class="stat"><b id="streakStat">🔥 0</b><span>أيام متتالية</span></div>
+        <div class="stat"><b id="streakStat">🔥 0</b><span>أسابيع متتالية</span></div>
       </div>
     </div>
   </div>
@@ -218,7 +221,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 4px 10px}
       </section>
       <section class="card"><div class="section-title"><h2>📊 التقرير الأسبوعي</h2><span class="pill">Weekly report</span></div><div id="weeklyReport"></div><div class="actions"><input id="sleepHours" type="number" step="0.5" min="0" max="16" placeholder="نوم أمس بالساعات"><button class="tinybtn" onclick="logSleep()">تسجيل النوم</button></div><div class="actions"><button class="btn" onclick="renderWeeklyReport()">تحديث التقرير</button><button class="btn secondary" onclick="shareProgress()">مشاركة بطاقة التقدم</button></div></section>
       <section class="card"><div class="section-title"><h2>🏁 التحديات</h2><span class="pill" id="challengePill">لا يوجد تحدٍ</span></div><div id="challengeView" class="note"></div><div class="actions"><button class="btn" onclick="startChallenge(7)">تحدي 7 أيام</button><button class="btn secondary" onclick="startChallenge(30)">تحدي 30 يومًا</button><button class="tinybtn" onclick="shareChallenge()">مشاركة كود الدعوة</button></div><div class="actions"><input id="referralCode" placeholder="كود دعوة"><button class="tinybtn" onclick="applyReferral()">فتح Theme مجاني</button></div></section>
-      <section class="card"><h2>🔐 الخصوصية والبيانات</h2><p class="note">بيانات القياسات والصور تبقى على جهازك ولا تُرفع دون موافقة صريحة. البحث الخارجي فقط هو الجزء الذي يحتاج الإنترنت.</p><select id="appLanguage" onchange="setAppLanguage(this.value)"><option value="egy">العربية المصرية</option><option value="ar">العربية الفصحى</option><option value="en">English</option></select><div class="actions"><button class="btn secondary" onclick="exportBackup()">تصدير نسخة مشفرة</button><button class="btn secondary" onclick="importBackupPrompt()">استيراد نسخة</button><button class="btn danger" onclick="deleteAllData()">حذف كل البيانات</button></div><div class="privacy-box note">Offline: الملف الشخصي، السجلات، الصور، الرسوم، الوجبات وAI المحلي. Online اختياري: بحث AI وفيديوهات الويب والمشاركة الخارجية. الحسابات تقديرية وليست نصيحة طبية.</div></section>
+      <section class="card"><h2>🔐 الخصوصية والبيانات</h2><p class="note">بيانات القياسات والصور تبقى على جهازك ولا تُرفع دون موافقة صريحة. البحث الخارجي فقط هو الجزء الذي يحتاج الإنترنت.</p><select id="appLanguage" onchange="setAppLanguage(this.value)"><option value="egy">العربية المصرية</option><option value="ar">العربية الفصحى</option><option value="en">English</option></select><div class="actions"><button class="btn secondary" onclick="exportBackup()">حفظ نسخة مشفرة</button><button class="btn secondary" onclick="backupFile.click()">استرجاع نسخة</button><input id="backupFile" type="file" hidden onchange="importBackup(this)"><button class="btn danger" onclick="deleteAllData()">حذف كل البيانات</button></div><label class="reminder" style="margin:10px 0"><input id="internetToggle" type="checkbox" onchange="setInternetAllowed(this.checked)"> السماح بفتح بحث خارجي في المتصفح</label><div class="privacy-box note">Offline: الملف الشخصي، السجلات، الصور، الرسوم، الوجبات وAI المحلي. Online اختياري: بحث AI وفيديوهات الويب والمشاركة الخارجية. الحسابات تقديرية وليست نصيحة طبية.</div></section>
       <footer class="dev">Developed by <b>Abdelrhman Hamed</b></footer>
     </div>
 
@@ -290,7 +293,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 4px 10px}
       </section>
       <section class="card"><div class="section-title"><h2>📈 رسوم التقدم</h2><span class="pill">وزن • قوة • دهون</span></div><canvas id="progressChart" class="chart"></canvas><div class="actions"><input id="bodyFatLogValue" type="number" step="0.1" placeholder="نسبة الدهون %"><button class="tinybtn" onclick="logBodyFat()">تسجيل</button><button class="btn" onclick="drawProgressChart()">تحديث الرسم</button></div></section>
       <section class="card"><div class="section-title"><h2>📸 صور التقدم الشهرية</h2><span class="pill">لا يتم رفعها</span></div><input id="progressPhotoInput" type="file" accept="image/*" onchange="saveProgressPhoto(this)"><div id="progressPhotos" class="photo-grid"></div><p class="note">اختيارية، تُضغط وتُحفظ محليًا فقط. تجنب حفظ صور حساسة على جهاز مشترك.</p></section>
-      <footer>Creatine Monohydrate: 5 جم يوميًا • ISO100: سكوب حسب احتياج البروتين • بروتين مستهدف تقريبًا 130–150 جم/اليوم • نوم 7–8 ساعات</footer>
+      <footer>هدف السعرات والبروتين والمياه حسب بياناتك موجود في صفحة الأكل • النوم 7–9 ساعات</footer>
     </div>
 
   </div>
@@ -321,10 +324,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 4px 10px}
 </div>
 
 <script>
-const IMG={};
+const WEEK_INDEX=[1,2,3,4,5,6,0]; // JavaScript day (0 = Sunday) to app day (0 = Saturday)
+function todayIndex(){return WEEK_INDEX[new Date().getDay()]}
+// Local calendar date. toISOString() is UTC, so it gives yesterday's date after midnight in Egypt and the Gulf.
+function dateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+// Date of the Saturday that starts this training week
+function weekKey(){const d=new Date();d.setDate(d.getDate()-todayIndex());return dateKey(d)}
 
-// نظام صور مرن بالنوع: بيحاول أول صورة حقيقية لو الديفلوبر ضاف واحدة في photos/<gender>/<key>.jpg
-// ولو مش موجودة بيرجع تلقائيًا لرسمة توضيحية Offline في images/<gender>/<key>.svg
+// Exercises that have a clip in videos/<slug>.mp4. All other exercises show a picture.
+const LOCAL_VIDEOS=[];
 function genderKey(){ const p=getProfile(); return (p && p.gender==="male") ? "male" : "female"; }
 const TRAINING_SYSTEMS={
  iron:{label:"Iron Split",labelAr:"برنامج 5 أيام (Iron Split)"},
@@ -333,13 +341,12 @@ const TRAINING_SYSTEMS={
 };
 function trainingSystemKey(){ const p=getProfile(); const v=p&&p.trainingSystem; return TRAINING_SYSTEMS[v]?v:"iron"; }
 function trainingSystemLabel(key){ return (TRAINING_SYSTEMS[key]||TRAINING_SYSTEMS.iron).labelAr; }
-// نظام صور مرن: عند الرجال بيبقى فيه مجلد صور حقيقية منفصل لكل نظام تمرين (photos/male/<system>/<slug>.jpg)
-// لو مفيش صورة حقيقية (أو عند البنات لسه) بيرجع تلقائيًا لرسمة توضيحية Offline في images/<gender>/<key>.svg
+// صور الرجال: photos/male/<system>/<slug>.jpg ولو مش موجودة بتظهر رسمة توضيحية من images/
+// التمرين البديل ملوش صورة، لأن صورة التمرين الأصلي هتبقى غلط
 function photoFor(x){
-  const g=genderKey();
-  if(g==="male" && x[4]){ return `photos/male/${trainingSystemKey()}/${x[4]}.jpg`; }
-  if(g==="female") return femaleExerciseMedia(x);
-  return `photos/${g}/${x[3]}.jpg`;
+  if(x[5]) return "";
+  if(genderKey()==="male") return `photos/male/${trainingSystemKey()}/${x[4]}.jpg`;
+  return FEMALE_MATCHED_MEDIA[x[0]]||illustrationFor(x[3]);
 }
 const FEMALE_MATCHED_MEDIA={
  "Hip Thrust":"photos/male/ppl/hip-thrusts.jpg","Bulgarian Split Squat":"photos/male/ppl/bulgarian-split-squats.jpg",
@@ -351,9 +358,7 @@ const FEMALE_MATCHED_MEDIA={
  "Lateral Raise":"photos/male/ppl/lateral-raises.jpg","Chest Press":"photos/male/ppl/barbell-bench-press.jpg",
  "Triceps Pushdown":"photos/male/ppl/triceps-pushdowns.jpg"
 };
-function femaleExerciseMedia(x){return FEMALE_MATCHED_MEDIA[x[0]]||`images/male/${x[3]}.svg`}
-function illustrationFor(key){ return `images/male/${key}.svg`; }
-function imageFor(key){ return illustrationFor(key); } // مستخدمة كافتراضي أول تحميل
+function illustrationFor(key){ return `images/${genderKey()}/${key}.svg`; }
 
 const daysMaleIron=[
 {n:"السبت",media:"sat",title:"🏋️ Day 1 — Back + Traps + Forearms + Abs",ex:[
@@ -419,7 +424,7 @@ const daysFemale=[
 
 const WEEKDAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
 function selectedTrainingDays(){const p=getProfile(),female=genderKey()==="female";const fallback=female?[0,3,5]:[0,1,2,4,5];const saved=p&&Array.isArray(p.trainingDays)?p.trainingDays:fallback;return female?saved.slice(0,3):saved}
-function adaptExercises(ex){const p=getProfile()||{},equipment=p.equipment||"gym",limit=(p.sessionDuration||60)<=35?5:(p.sessionDuration||60)<=50?6:99;if(equipment==="gym")return ex.slice(0,limit);const map={bench:equipment==="bodyweight"?"Push-Up":"Dumbbell Floor Press",chestfly:equipment==="bodyweight"?"Wide Push-Up":"Dumbbell Fly",pulldown:equipment==="bodyweight"?"Towel Isometric Row":"Dumbbell Pullover",row:equipment==="bodyweight"?"Table Row":"One-Arm Dumbbell Row",legpress:"Goblet Squat",hack:"Goblet Squat",legextension:"Reverse Nordic",legcurl:equipment==="bodyweight"?"Sliding Leg Curl":"Dumbbell Leg Curl",triceps:equipment==="bodyweight"?"Diamond Push-Up":"Dumbbell Extension",biceps:equipment==="bodyweight"?"Towel Curl":"Dumbbell Curl"};return ex.slice(0,limit).map(x=>map[x[3]]?[map[x[3]],"بديل مناسب للأدوات المتاحة",x[2],x[3],x[4]]:x)}
+function adaptExercises(ex){const p=getProfile()||{},equipment=p.equipment||"gym",limit=(p.sessionDuration||60)<=35?5:(p.sessionDuration||60)<=50?6:99;if(equipment==="gym")return ex.slice(0,limit);const map={bench:equipment==="bodyweight"?"Push-Up":"Dumbbell Floor Press",chestfly:equipment==="bodyweight"?"Wide Push-Up":"Dumbbell Fly",pulldown:equipment==="bodyweight"?"Towel Isometric Row":"Dumbbell Pullover",row:equipment==="bodyweight"?"Table Row":"One-Arm Dumbbell Row",legpress:"Goblet Squat",hack:"Goblet Squat",legextension:"Reverse Nordic",legcurl:equipment==="bodyweight"?"Sliding Leg Curl":"Dumbbell Leg Curl",triceps:equipment==="bodyweight"?"Diamond Push-Up":"Dumbbell Extension",biceps:equipment==="bodyweight"?"Towel Curl":"Dumbbell Curl"};return ex.slice(0,limit).map(x=>map[x[3]]?[map[x[3]],"بديل مناسب للأدوات المتاحة",x[2],x[3],x[4],true]:x)}
 function getDays(){
  const base=genderKey()==="male"?MALE_SYSTEMS[trainingSystemKey()]:daysFemale;
  const selected=selectedTrainingDays(), active=base.filter(d=>d.ex.length).map(d=>({...d,ex:d.ex.slice()}));
@@ -456,7 +461,7 @@ let meals=getMeals();
 // مصدر احتياطي تاني لكل تمرين (بيتجرب لو المصدر الأساسي فشل)
 let currentDayIndex=0;
 function renderDay(i){
- timerHandles={};
+ stopRestTimers();
  currentDayIndex=i;
  const d=getDays()[i];
  const splitMedia=d.media?`<img class="split-media" src="media/${d.media}.svg" alt="${d.title}" loading="eager">`:"";
@@ -467,56 +472,57 @@ function renderDay(i){
    <div id="sessionOtherDayNote"></div>
    <div class="actions"><button type="button" class="btn" id="sessionTimerBtn" onclick="toggleWorkoutSession(${i})">▶️ ابدأ التمرين</button></div>
  </div>`:"";
- const workout=d.ex.length?d.ex.map((raw,j)=>{const x=effectiveExercise(i,j,raw),info=exerciseInfo(x);return `
- <div class="exercise">
-   <div class="ex-top"><input class="check" type="checkbox" data-d="${i}" data-e="${j}" onchange="saveCheck(this)">
-   <div><b class="exercise-name-en">${j+1}. ${x[0]}</b><span class="exercise-name-ar">${x[1]}</span></div><span class="sets">${x[2]}</span>
-   <button type="button" class="timerbtn" onclick="toggleRestTimer(this,'${i}-${j}')">⏱ راحة 30ث</button><button type="button" class="timerbtn" onclick="addRestTime('${i}-${j}')">+30ث</button></div>
-   <video class="ex-video" muted loop playsinline preload="metadata" controls poster="${photoFor(x)}" data-key="${x[3]}" data-name="${x[0]}" data-slug="${x[4]||x[3]}" onerror="handleVideoError(this)"><source src="videos/${x[4]||x[3]}.mp4" type="video/mp4"></video>
-   <div class="video-tools"><span class="note">فيديو محلي؛ تظهر الصورة تلقائيًا إذا لم يتوفر.</span><button class="tinybtn" onclick="findExerciseVideo('${(x[0]).replace(/'/g,"\\'")}')">بحث فيديو ↗</button></div>
-   <div class="insight"><b>🎯 ${info.muscle}</b><br><span class="note">الفورم: ${info.form}<br>التنفس: ${info.breath}<br>⚠️ خطأ شائع: ${info.error}<br>Warm-up: ${info.warmup} • راحة: ${info.rest}</span></div>
-   <div class="setlog"><input id="sw-${i}-${j}" type="number" step="0.5" placeholder="كجم"><input id="sr-${i}-${j}" type="number" placeholder="تكرار"><input id="srir-${i}-${j}" type="number" min="0" max="5" placeholder="RIR"><button class="tinybtn" onclick="logSet(${i},${j},'${x[0].replace(/'/g,"\\'")}')">+ مجموعة</button></div><div id="suggest-${i}-${j}" class="note">${nextLoadSuggestion(x[0])}</div>
-   <div class="actions"><button class="tinybtn" onclick="replaceExercise(${i},${j},'${x[0].replace(/'/g,"\\'")}')">🔄 استبدال</button><button class="tinybtn" onclick="showExerciseHistory('${x[0].replace(/'/g,"\\'")}')">📈 السجل</button></div>
- </div>`}).join(""):`<div class="rest"><strong>راحة 💤</strong><p>مشي خفيف 20–30 دقيقة أو Stretching اختياري.</p></div>`;
+ const workout=d.ex.length?d.ex.map((raw,j)=>exerciseCard(i,j,effectiveExercise(i,j,raw))).join(""):`<div class="rest"><strong>راحة 💤</strong><p>مشي خفيف 20–30 دقيقة أو Stretching اختياري.</p></div>`;
+ const time=(getProfile()||{}).workoutTime||"18:00";
  document.getElementById("day").innerHTML=`
  ${sessionCard}
- <section class="card"><div class="section-title"><h2>${d.title}</h2><span class="pill">6:30 ص</span></div>${splitMedia}${progressBar}${workout}</section>
+ <section class="card"><div class="section-title"><h2>${d.title}</h2>${d.ex.length?`<span class="pill">⏰ ${escapeHtml(time)}</span>`:""}</div>${splitMedia}${progressBar}${workout}</section>
  `;
  document.querySelectorAll(".daychip").forEach((t,j)=>t.classList.toggle("active",j===i));
- restoreChecks(i);
+ restoreChecks();
  updateDayProgress(i);
  updateSessionUI();
  if(d.ex.length) startSessionTick(); else { clearInterval(sessionTickHandle); sessionTickHandle=null; }
 }
+function exerciseCard(i,j,x){
+ const info=exerciseInfo(x),name=escapeHtml(x[0]),key=`${i}-${j}`,rest=restSeconds(info),photo=photoFor(x),last=getSetLogs().filter(s=>s.exercise===x[0]).pop();
+ const media=LOCAL_VIDEOS.includes(x[4])&&!x[5]
+   ?`<video class="ex-video" muted loop playsinline controls preload="metadata" poster="${photo}" src="videos/${x[4]}.mp4"></video>`
+   :photo?`<img class="ex-img" src="${photo}" alt="${name}" loading="lazy" data-key="${x[3]}" data-name="${name}" onerror="handleImgError(this)" onclick="openLightbox(this)">`:"";
+ return `
+ <div class="exercise" data-d="${i}" data-e="${j}" data-name="${name}">
+   <div class="ex-top"><input class="check" type="checkbox" aria-label="${name}" data-d="${i}" data-e="${j}" onchange="saveCheck(this)">
+   <div><b class="exercise-name-en"><bdi dir="ltr">${j+1}. ${name}</bdi></b><span class="exercise-name-ar">${escapeHtml(x[1])}</span></div><span class="sets">${x[2]}</span></div>
+   ${media}
+   <div class="ex-tools"><button type="button" class="timerbtn" data-rest="${rest}" onclick="toggleRestTimer(this,'${key}')">${restLabel(rest)}</button><button type="button" class="timerbtn" onclick="addRestTime('${key}')">+30ث</button><button type="button" class="tinybtn" onclick="findExerciseVideo(exName(this))">بحث فيديو ↗</button></div>
+   <div class="insight"><b>🎯 ${info.muscle}</b><br><span class="note">الفورم: ${info.form}<br>التنفس: ${info.breath}<br>⚠️ خطأ شائع: ${info.error}<br>Warm-up: ${info.warmup} • راحة: ${info.rest}</span></div>
+   <div class="setlog"><input id="sw-${key}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="كجم" value="${last?last.weight:""}"><input id="sr-${key}" type="number" inputmode="numeric" min="1" placeholder="تكرار"><input id="srir-${key}" type="number" inputmode="numeric" min="0" max="5" placeholder="RIR"><button class="tinybtn" onclick="logSet(${i},${j},exName(this))">+ مجموعة</button></div><div id="suggest-${key}" class="note">${nextLoadSuggestion(x[0])}</div>
+   <div class="actions"><button class="tinybtn" onclick="replaceExercise(${i},${j},exName(this))">🔄 استبدال</button>${x[5]&&getJSON("exerciseReplacements",{})[key]?`<button class="tinybtn" onclick="restoreExercise(${i},${j})">↩️ التمرين الأصلي</button>`:""}<button class="tinybtn" onclick="showExerciseHistory(exName(this))">📈 السجل</button></div>
+ </div>`;
+}
+function exName(el){return el.closest(".exercise").dataset.name}
+function restoreExercise(d,e){const c=getJSON("exerciseReplacements",{});delete c[d+"-"+e];localStorage.setItem("exerciseReplacements",JSON.stringify(c));renderDay(d);toast("رجع التمرين الأصلي")}
 
 function handleImgError(img){
-  const stage=parseInt(img.dataset.stage||"0");
-  if(stage===0){
-    // فشلت الصورة الحقيقية (لو مضافة) -> نرجع للرسمة التوضيحية المدمجة (Offline)
-    img.dataset.stage="1";
-    img.src=illustrationFor(img.dataset.key);
-    return;
-  }
-  const name=img.dataset.name||"Exercise";
-  img.outerHTML=`<div class="ex-img-fallback"><span>🖼️ صورة التمرين غير متاحة: ${name}</span><span class="note">IRON ASCENT يعمل Offline</span></div>`;
+  const illustration=illustrationFor(img.dataset.key);
+  if(!img.src.endsWith(illustration)){img.src=illustration;return}
+  img.remove();
 }
-function handleVideoError(video){
- const key=video.dataset.key,name=video.dataset.name;
- video.outerHTML=`<img class="ex-img" src="${illustrationFor(key)}" alt="${name}" loading="lazy" data-key="${key}" data-name="${name}" data-stage="1" onerror="handleImgError(this)">`;
-}
-function findExerciseVideo(name){if(!internetAllowed)return alert("فعّل استخدام الإنترنت عند فتح التطبيق للبحث عن فيديو.");if(!deviceOnline())return alert("لا يوجد اتصال إنترنت متاح حاليًا.");openSearch(name+" exercise proper form short video");}
+function findExerciseVideo(name){if(allowInternet())openSearch(name+" exercise proper form short video")}
 
 /* ===== lightbox (tap a photo to zoom in) ===== */
-function openLightbox(src,nameEn,nameAr){
-  document.getElementById("lightboxImg").src=src;
-  document.getElementById("lightboxImg").alt=nameEn;
-  document.getElementById("lightboxTitle").textContent=`${nameEn} — ${nameAr}`;
+function openLightbox(img){
+  document.getElementById("lightboxImg").src=img.src;
+  document.getElementById("lightboxImg").alt=img.alt;
+  document.getElementById("lightboxTitle").textContent=img.alt;
   document.getElementById("lightbox").classList.add("open");
 }
 function closeLightbox(){document.getElementById("lightbox").classList.remove("open")}
 
 /* ===== rest timer (tap the ⏱ button on any exercise) ===== */
-const REST_SECONDS=30;
+function restSeconds(info){return parseInt(info.rest)||60} // "90–150ث" gives 90
+function restLabel(seconds){return `⏱ راحة ${seconds}ث`}
+function stopRestTimers(){Object.values(timerHandles).forEach(t=>clearInterval(t.id));timerHandles={}}
 let timerHandles={};
 function beep(){
   try{
@@ -528,38 +534,40 @@ function beep(){
     setTimeout(()=>ctx.close(),500);
   }catch(e){}
 }
+// The end time is saved, so the timer stays right if the phone pauses the app
 function toggleRestTimer(btn,key){
-  if(timerHandles[key]){clearInterval(timerHandles[key].id);timerHandles[key]=null;btn.textContent="⏱ راحة 30ث";btn.classList.remove("running","done");return}
-  let remaining=REST_SECONDS;
-  btn.classList.add("running");btn.classList.remove("done");
+  const seconds=+btn.dataset.rest;
+  const reset=()=>{btn.textContent=restLabel(seconds);btn.classList.remove("running","done")};
+  if(timerHandles[key]){clearInterval(timerHandles[key].id);delete timerHandles[key];reset();return}
+  const timer={end:Date.now()+seconds*1000};
+  timerHandles[key]=timer;
+  btn.classList.remove("done");btn.classList.add("running");
   const tick=()=>{
-    const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");
-    btn.textContent=`⏱ ${m}:${s}`;
-    if(remaining<=0){
-      clearInterval(timerHandles[key].id);timerHandles[key]=null;
-      btn.textContent="✅ يلا!";btn.classList.remove("running");btn.classList.add("done");
-      beep();
-       setTimeout(()=>{if(btn.isConnected){btn.textContent="⏱ راحة 30ث";btn.classList.remove("done")}},2500);
-      return;
-    }
-    remaining--;
+    const left=Math.ceil((timer.end-Date.now())/1000);
+    if(left>0){btn.textContent=`⏱ ${fmtDuration(left)}`;return}
+    clearInterval(timer.id);delete timerHandles[key];
+    btn.textContent="✅ يلا!";btn.classList.remove("running");btn.classList.add("done");
+    beep();if(navigator.vibrate)navigator.vibrate([200,100,200]);
+    setTimeout(()=>{if(!timerHandles[key])reset()},2500);
   };
-  tick();
-   timerHandles[key]={id:setInterval(tick,1000),get remaining(){return remaining},add:v=>{remaining+=v}};
+  timer.id=setInterval(tick,500);tick();
 }
-function addRestTime(key){const t=timerHandles[key];if(t){t.add(30);toast("تمت إضافة 30 ثانية ⏱")}else{toast("ابدأ مؤقت الراحة أولًا")}}
+function addRestTime(key){const t=timerHandles[key];if(t){t.end+=30000;toast("تمت إضافة 30 ثانية ⏱")}else{toast("ابدأ مؤقت الراحة أولًا")}}
 
+// A check mark is saved with its week, so every Saturday starts with a clean plan
+function isChecked(d,e){return localStorage.getItem("check-"+d+"-"+e)===weekKey()}
 function saveCheck(el){
-  localStorage.setItem("check-"+el.dataset.d+"-"+el.dataset.e,el.checked);
-  updateDayProgress(parseInt(el.dataset.d));
+  const key="check-"+el.dataset.d+"-"+el.dataset.e;
+  if(el.checked)localStorage.setItem(key,weekKey());else localStorage.removeItem(key);
+  updateDayProgress(+el.dataset.d);
   updateNativeWidget();
 }
-function restoreChecks(i){document.querySelectorAll(".check").forEach(el=>el.checked=localStorage.getItem("check-"+el.dataset.d+"-"+el.dataset.e)==="true")}
+function restoreChecks(){document.querySelectorAll(".check").forEach(el=>el.checked=isChecked(el.dataset.d,el.dataset.e))}
 
 /* ===== per-day progress + streak + celebration ===== */
 function dayCheckedCount(i){
   const d=getDays()[i]; if(!d.ex.length) return {done:0,total:0};
-  let done=0; d.ex.forEach((x,j)=>{if(localStorage.getItem("check-"+i+"-"+j)==="true")done++});
+  let done=0; d.ex.forEach((x,j)=>{if(isChecked(i,j))done++});
   return {done,total:d.ex.length};
 }
 function getCompletionLog(){try{return JSON.parse(localStorage.getItem("completionLog")||"{}")}catch(e){return{}}}
@@ -574,10 +582,8 @@ function updateDayProgress(i){
     el.classList.toggle("done",total>0&&done===total);
   }
   // Log full completion against today's real calendar date (so streaks are honest).
-  const dayMap=[1,2,3,4,5,6,0];
-  const todayIdx=dayMap[new Date().getDay()];
-  if(i===todayIdx && total>0){
-    const todayStr=new Date().toISOString().slice(0,10);
+  if(i===todayIndex() && total>0){
+    const todayStr=dateKey();
     const log=getCompletionLog();
     const wasComplete=!!log[todayStr];
     if(done===total){
@@ -591,19 +597,6 @@ function updateDayProgress(i){
     else if(wasComplete){ delete log[todayStr]; setCompletionLog(log); }
   }
   updateStreakUI();
-}
-function computeStreak(){
-  const log=getCompletionLog();
-  const dayMap=[1,2,3,4,5,6,0];
-  const d=getDays();
-  let streak=0;
-  for(let back=0;back<60;back++){
-    const dt=new Date(); dt.setDate(dt.getDate()-back);
-    const idx=dayMap[dt.getDay()]; const isRest=d[idx].ex.length===0;
-    const key=dt.toISOString().slice(0,10);
-    if(isRest || log[key]){streak++;} else {break;}
-  }
-  return streak;
 }
 function updateStreakUI(){const el=document.getElementById("streakStat");if(el)el.textContent=`🔥 ${flexStreak()}W`}
 function celebrateDay(){
@@ -629,6 +622,8 @@ function showToast(msg){
 }
 function toast(msg){showToast(msg)}
 
+function keepScreenOn(on){if(typeof AndroidBridge!=="undefined")AndroidBridge.keepScreenOn(on)}
+
 /* ===== workout session timer: من "ابدأ التمرين" لحد "إنهاء وتسجيل" ===== */
 let sessionTickHandle=null;
 function getActiveSession(){try{return JSON.parse(localStorage.getItem("activeWorkoutSession")||"null")}catch(e){return null}}
@@ -644,6 +639,7 @@ function startWorkoutSession(i){
  setActiveSession({dayIndex:i,startedAt:Date.now()});
  startSessionTick();
  updateSessionUI();
+ keepScreenOn(true);
  showToast("⏱ بدأ توقيت التمرين، يلا! 💪");
 }
 function finishWorkoutSession(silentDayIndex){
@@ -655,7 +651,7 @@ function finishWorkoutSession(silentDayIndex){
  const {done,total}=dayCheckedCount(active.dayIndex);
  const log=getWorkoutLog();
  log.unshift({
-   date:new Date().toISOString().slice(0,10),
+   date:dateKey(),
    time:new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}),
    dayName:d.n, title:d.title, durationSec:Math.round(elapsedSec), done, total,
    split: genderKey()==="male" ? trainingSystemKey() : null
@@ -663,10 +659,10 @@ function finishWorkoutSession(silentDayIndex){
  setWorkoutLog(log.slice(0,40));
  setActiveSession(null);
  clearInterval(sessionTickHandle); sessionTickHandle=null;
+ keepScreenOn(false);
  updateSessionUI();
  renderWorkoutLog();
   showToast(`🏁 تم تسجيل التمرين — المدة ${fmtDuration(elapsedSec)}`);
-  if(log.length>=5&&!localStorage.getItem("ratingAsked")){localStorage.setItem("ratingAsked","1");setTimeout(()=>{if(confirm("أكملت 5 حصص 🎉 هل تحب تقييم IRON ASCENT؟")){if(typeof AndroidBridge!=="undefined")AndroidBridge.openRating()}},900)}
 }
 function toggleWorkoutSession(i){
  const active=getActiveSession();
@@ -725,13 +721,13 @@ function renderMeals(){
  updateNutritionTargets();
 }
 function escapeHtml(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function saveMealEdit(id){const all=getMeals(),m=all.find(x=>x.id===id);m.label=document.getElementById("mealLabel"+id).value.trim()||m.label;m.text=document.getElementById("mealText"+id).value.trim()||m.text;localStorage.setItem("customMeals",JSON.stringify(all));meals=all;renderMeals();toast("تم حفظ الوجبة محليًا ✅")}
+function saveMealEdit(id){const all=getMeals(),m=all.find(x=>x.id===id);m.label=document.getElementById("mealLabel"+id).value.trim()||m.label;m.text=document.getElementById("mealText"+id).value.trim()||m.text;localStorage.setItem("customMeals",JSON.stringify(all));meals=all;syncReminders();renderMeals();toast("تم حفظ الوجبة محليًا ✅")}
 function updateNutritionTargets(){
  const el=document.getElementById("nutritionTargets"); if(!el)return;
  const p=getProfile();
  if(!p||!p.gender||!p.goal){ el.textContent="جهّز ملفك الشخصي الأول (النوع والهدف) عشان نحسبلك السعرات والبروتين والمياه المناسبين."; return; }
  const r=computeRecommendation(p);
- const goalNote=p.goal==="lose"
+ const goalNote=r.caution?r.caution:p.goal==="lose"
    ? "🔻 عجز سعرات بسيط: قلّلي كمية الأرز/العيش شوية في الوجبة الرئيسية وحافظي على البروتين زي ما هو."
    : p.goal==="gain"
    ? "🔺 فائض سعرات بسيط: زودي معلقة زيت زيتون أو حفنة مكسرات على وجبة أو اتنين، وحافظي على البروتين."
@@ -748,9 +744,10 @@ function callAndroidReminder(m,time,enabled){
 function scheduleWorkoutReminder(p){
  if(typeof AndroidBridge==="undefined")return;
  const recent=getWorkoutLog().filter(x=>Date.now()-new Date(x.date).getTime()<7*864e5).length,msg=recent>=3?"أسبوع قوي! حصة اليوم تبني على تقدمك 🔥":recent?"الاستمرارية أهم من الكمال — ابدأ بإحماء قصير 💪":"ارجع بخطوة صغيرة اليوم: 20 دقيقة تكفي للعودة 🏋️";
- if(p.workoutReminder)AndroidBridge.scheduleWorkoutReminder(p.workoutTime||"18:00",msg);
+ if(p.workoutReminder)AndroidBridge.scheduleWorkoutReminder(p.workoutTime||"18:00",msg,selectedTrainingDays().join(","));
  else AndroidBridge.cancelWorkoutReminder();
 }
+function syncReminders(){if(typeof AndroidBridge==="undefined")return;const saved=getMealReminders();getMeals().forEach(m=>{const r=saved[m.id];if(r)callAndroidReminder(m,r.time,r.enabled)});const p=getProfile();if(p)scheduleWorkoutReminder(p)}
 function toggleMealReminder(id,enabled){
  const m=meals.find(x=>x.id===id), saved=getMealReminders(), time=(saved[id]||{}).time||m.time;
  saveMealReminder(id,time,enabled); callAndroidReminder(m,time,enabled); updateReminderStatus();
@@ -795,17 +792,23 @@ function computeRecommendation(p){
  const bmr = male ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
  const activityFactor = male ? 1.55 : 1.45; // البرنامج الرجالي 5 أيام / البرنامج النسائي 3 أيام
  const tdee = bmr * activityFactor;
- let calories, proteinPerKg;
- if(p.goal==="lose"){ calories = tdee - 450; proteinPerKg = 2.2; }
+ const bmi = w/((h/100)**2);
+ let calories, proteinPerKg, caution="";
+ if(age<18){ calories = tdee; proteinPerKg = 1.6; caution="⚠️ أقل من 18 سنة: الأرقام هنا للحفاظ على الوزن فقط. أي هدف لزيادة أو خسارة الوزن يتحدد مع دكتور أو أخصائي تغذية."; }
+ else if(p.goal==="lose" && bmi<18.5){ calories = tdee; proteinPerKg = 1.8; caution="⚠️ وزنك الحالي أقل من الطبيعي، فالتطبيق لا يقترح خسارة وزن. راجع دكتور أو أخصائي تغذية."; }
+ else if(p.goal==="lose"){ calories = Math.max(tdee - 450, bmr); proteinPerKg = 2.2; }
  else if(p.goal==="gain"){ calories = tdee + 350; proteinPerKg = 1.9; }
  else { calories = tdee - 150; proteinPerKg = 1.8; }
  const protein = Math.round(w*proteinPerKg);
  const waterLiters = Math.round((w*0.035 + 0.5)*10)/10;
- const bmi = w/((h/100)**2);
  let bmiLabel = bmi<18.5?"أقل من الطبيعي":bmi<25?"وزن طبيعي":bmi<30?"زيادة وزن":"سمنة";
- return {calories:Math.round(calories/10)*10, protein, waterLiters, bmi:Math.round(bmi*10)/10, bmiLabel, tdee:Math.round(tdee)};
+ return {calories:Math.round(calories/10)*10, protein, waterLiters, bmi:Math.round(bmi*10)/10, bmiLabel, caution, tdee:Math.round(tdee)};
 }
 
+function validBody(age,height,weight){
+ if(age>=13&&age<=100&&height>=100&&height<=250&&weight>=25&&weight<=300)return true;
+ alert("راجع الأرقام: العمر 13–100 سنة، الطول 100–250 سم، الوزن 25–300 كجم.");return false;
+}
 function onGenderChange(){
  const isMale=document.getElementById("pgender").value==="male";
  document.getElementById("trainingSystemRow").style.display=isMale?"":"none";
@@ -818,6 +821,7 @@ function saveProfile(showMessage=false){
  const trainingSystem=document.getElementById("ptrainingSystem").value||"iron";
  const age=parseInt(document.getElementById("page").value), height=parseFloat(document.getElementById("pheight").value), weight=parseFloat(document.getElementById("pweight").value);
  if(!name||!gender||!goal||!age||!height||!weight){alert("من فضلك أكمل كل الحقول: الاسم، النوع، الهدف، العمر، الطول، والوزن.");return false}
+ if(!validBody(age,height,weight))return false;
  if(!validateTrainingDays()){alert(gender==="female"?"اختاري 3 أيام تدريب بالضبط.":"اختر 5 أيام تدريب على الأقل.");return false}
  const old=getProfile(); const profile=old||{};
  profile.name=name; profile.gender=gender; profile.goal=goal; profile.age=age; profile.height=height;
@@ -832,7 +836,7 @@ function saveProfile(showMessage=false){
  localStorage.setItem("ironProfile",JSON.stringify(profile));
  scheduleWorkoutReminder(profile);
  updateProfileUI(); renderWeights(); renderTabs();
- const d=getDays(); const dayMap=[1,2,3,4,5,6,0]; renderDay(dayMap[new Date().getDay()]);
+ renderDay(todayIndex());
  updateNutritionTargets(); renderAIChips();
  if(showMessage) alert("تم حفظ بياناتك ✅"); return true;
 }
@@ -851,14 +855,14 @@ function updateProfileUI(){
  const readyWord=isMale?"جاهز":"جاهزة";
  document.getElementById("welcomeLine").textContent=`أهلاً يا ${p.name} 👋`;
  document.getElementById("profileSummary").textContent=`${readyWord} يا ${p.name} لتمرينك؟ 🔥 • ${p.age} سنة • ${p.height} سم`;
- document.getElementById("startWeightStat").textContent=`${Number(p.startingWeight).toFixed(1)} KG`;
- document.getElementById("currentWeightStat").textContent=`${Number(p.currentWeight).toFixed(1)} KG`;
+ document.getElementById("startWeightStat").textContent=`${Number(p.startingWeight).toFixed(1)} كجم`;
+ document.getElementById("currentWeightStat").textContent=`${Number(p.currentWeight).toFixed(1)} كجم`;
 
  if(p.gender&&p.goal){
    const r=computeRecommendation(p);
    const splitLabel=isMale?trainingSystemLabel(trainingSystemKey()):"برنامج 3 أيام";
    document.getElementById("planSplitPill").textContent=splitLabel;
-   document.getElementById("planIntro").textContent=`بناءً على بياناتك: ${splitLabel} مناسب لهدفك (${goalArabic(p.goal)}). مؤشر كتلة الجسم (BMI) عندك ${r.bmi} — ${r.bmiLabel}.`;
+   document.getElementById("planIntro").textContent=`بناءً على بياناتك: ${splitLabel} مناسب لهدفك (${goalArabic(p.goal)}). مؤشر كتلة الجسم (BMI) عندك ${r.bmi} — ${r.bmiLabel}.${r.caution?" "+r.caution:""}`;
    document.getElementById("planStats").innerHTML=`
      <div class="stat"><b>${r.calories}</b><span>سعرة/اليوم</span></div>
      <div class="stat"><b>${r.protein} جم</b><span>بروتين/اليوم</span></div>
@@ -883,17 +887,28 @@ function goalArabic(g){return g==="lose"?"خسارة وزن":g==="gain"?"زيا�
 
 function renderBadges(count,start,goal){const el=document.getElementById("badgeGrid"),sessions=getWorkoutLog().length,sets=getSetLogs().length,weeks=flexStreak(),items=[{icon:"🏋️",name:"أول حصة",ok:sessions>=1},{icon:"🔥",name:"10 حصص",ok:sessions>=10},{icon:"📈",name:"50 مجموعة",ok:sets>=50},{icon:"🛡️",name:"3 أسابيع",ok:weeks>=3},{icon:"🥤",name:"ترطيب",ok:Object.values(getJSON("waterLog",{})).some(x=>x>=8)},{icon:"🎯",name:"تحدي",ok:!!getJSON("challenge",null)}];el.innerHTML=items.map(x=>`<div class="badge ${x.ok?'':'locked'}"><span class="medal">${x.ok?x.icon:'🔒'}</span><b>${x.name}</b><small>${x.ok?'مفتوحة':'واصل التقدم'}</small></div>`).join("")}
 function getWeights(){try{return JSON.parse(localStorage.getItem("weights")||"[]")}catch(e){return[]}}
-function addWeight(){
- const date=document.getElementById("wdate").value||new Date().toISOString().slice(0,10), value=parseFloat(document.getElementById("wvalue").value), note=document.getElementById("wnote").value.trim(); if(!value){alert("اكتبي/اكتب الوزن أولًا");return}
- const a=getWeights();a.push({date,value,note});a.sort((x,y)=>x.date.localeCompare(y.date));localStorage.setItem("weights",JSON.stringify(a));
- const p=getProfile()||{};p.currentWeight=value;p.highestWeight=Math.max(p.highestWeight||value,value);p.lowestWeight=Math.min(p.lowestWeight??value,value);if(!p.startingWeight)p.startingWeight=value;localStorage.setItem("ironProfile",JSON.stringify(p));
- document.getElementById("wvalue").value="";document.getElementById("wnote").value="";updateProfileUI();renderWeights();
+function saveWeights(a){
+ a.sort((x,y)=>x.date.localeCompare(y.date));localStorage.setItem("weights",JSON.stringify(a));
+ const p=getProfile();
+ if(p){
+   if(!p.startingWeight)p.startingWeight=a.length?a[0].value:p.currentWeight;
+   const all=[p.startingWeight,...a.map(x=>x.value)];
+   if(a.length)p.currentWeight=a[a.length-1].value;p.highestWeight=Math.max(...all);p.lowestWeight=Math.min(...all);
+   localStorage.setItem("ironProfile",JSON.stringify(p));
+ }
+ updateProfileUI();renderWeights();drawProgressChart();
 }
-function deleteWeight(i){const a=getWeights();a.splice(i,1);localStorage.setItem("weights",JSON.stringify(a));renderWeights()}
-function clearWeights(){if(confirm("مسح كل سجل الوزن؟")){localStorage.removeItem("weights");renderWeights()}}
+function addWeight(){
+ const date=document.getElementById("wdate").value||dateKey(), value=parseFloat(document.getElementById("wvalue").value), note=document.getElementById("wnote").value.trim();
+ if(!(value>=25&&value<=300)){alert("اكتب وزن صحيح بين 25 و300 كجم");return}
+ saveWeights([...getWeights().filter(x=>x.date!==date),{date,value,note}]); // one weight per day
+ document.getElementById("wvalue").value="";document.getElementById("wnote").value="";toast("تم حفظ الوزن ✅");
+}
+function deleteWeight(i){const a=getWeights();a.splice(i,1);saveWeights(a)}
+function clearWeights(){if(confirm("مسح كل سجل الوزن؟"))saveWeights([])}
 function renderWeights(){
  const a=getWeights(),tb=document.getElementById("weights"),p=getProfile();tb.innerHTML="";
- a.forEach((w,i)=>{const tr=document.createElement("tr");const diff=p?(w.value-p.startingWeight):0;tr.innerHTML=`<td>${w.date}</td><td><b>${w.value.toFixed(1)} كجم</b></td><td>${(diff>=0?"+":"")+diff.toFixed(1)}</td><td>${w.note||"—"}</td><td><button class="btn danger" style="padding:6px 9px" onclick="deleteWeight(${i})">حذف</button></td>`;tb.appendChild(tr)});
+ a.forEach((w,i)=>{const tr=document.createElement("tr");const diff=p?(w.value-p.startingWeight):0;tr.innerHTML=`<td>${w.date}</td><td><b>${w.value.toFixed(1)} كجم</b></td><td>${(diff>=0?"+":"")+diff.toFixed(1)}</td><td>${escapeHtml(w.note||"—")}</td><td><button class="btn danger" style="padding:6px 9px" onclick="deleteWeight(${i})">حذف</button></td>`;tb.appendChild(tr)});
  if(a.length&&p&&p.goal){
    const latest=a[a.length-1].value, goal=p.goal;
    const pct=goal==="lose"?Math.max(0,Math.min(100,(p.startingWeight-latest)/10*100)):Math.max(0,Math.min(100,(latest-p.startingWeight)/10*100));
@@ -939,6 +954,12 @@ const SUBSTITUTES={
  "chest press":["Push-Up","Dumbbell Bench Press","Machine Chest Press"]
 };
 
+const MUSCLES=[[/صدر|chest/,"الصدر",["bench","chestfly"]],[/ضهر|ظهر|back/,"الظهر",["row","pulldown"]],[/كتف|أكتاف|shoulder/,"الكتف",["shoulder","shoulderpress"]],[/بايسبس|باي|bicep/,"البايسبس",["biceps"]],[/ترايسبس|تراي|tricep/,"الترايسبس",["triceps"]],[/بطن|abs/,"البطن",["abs"]],[/جلوتس|مؤخرة|glute/,"الجلوتس",["hipthrust","hipabduction"]],[/رجل|أرجل|فخذ|legs?\b/,"الأرجل",["legpress","hack","splitsquat","legextension","legcurl","rdl"]]];
+function muscleAnswer(q){
+ const m=MUSCLES.find(x=>x[0].test(q));if(!m)return "";
+ const found=getDays().flatMap(d=>d.ex.filter(x=>m[2].includes(x[3])).map(x=>`• ${d.n}: ${x[0]} — ${x[2]}`));
+ return `💪 ${m[1]} في خطتك هذا الأسبوع:\n${found.join("\n")||"لا توجد تمارين مباشرة."}\n\nللتطور: سجّل الوزن والتكرارات لكل مجموعة، وزِد التكرارات أولًا ثم الوزن مع ثبات الفورم.`;
+}
 function askAI(){
  const q=document.getElementById("aiQuestion").value.trim();
  if(!q){alert("اكتبي/اكتب سؤالك أولًا");return}
@@ -947,12 +968,10 @@ function askAI(){
  if(!p||!p.gender||!p.goal){ answer.textContent="جهّز/جهزي ملفك الشخصي الأول (النوع، الهدف، الطول، الوزن، العمر) عشان IRON AI يقدر يجاوبك بدقة."; return; }
  const r=computeRecommendation(p);
  const qLower=q.toLowerCase();
- if(/ألم|اصابة|إصابة|دوخة|إغماء|صدر|نزيف|دواء|مرض|حامل|pregnan|injury|pain|medic/i.test(qLower)){
+ if(/ألم|اصابة|إصابة|دوخة|إغماء|وجع|ضيق تنفس|ضيق نفس|نزيف|دواء|مرض|حامل|pregnan|injury|pain|medic/i.test(qLower)){
    const safe="⚠️ لا أستطيع تشخيص أو علاج حالة طبية. أوقف التمرين عند الألم الحاد أو الدوخة أو ألم الصدر، واطلب تقييمًا من طبيب/أخصائي مؤهل. في الأعراض الشديدة أو المفاجئة اطلب مساعدة طبية عاجلة. لن يقترح التطبيق تمرينًا بديلًا فوق إصابة غير مُقيّمة.";answer.textContent=safe;saveAIEntry(q,safe);return;
  }
- const dayMap=[1,2,3,4,5,6,0];
- const todayIdx=dayMap[new Date().getDay()];
- const today=getDays()[todayIdx];
+ const today=getDays()[todayIndex()];
  let out="";
 
  if(qLower.includes("بعد التمرين")||qLower.includes("بعد الجيم")){
@@ -982,18 +1001,19 @@ function askAI(){
    out="📈 استخدم Double Progression: ابدأ بالحد الأدنى للتكرارات، وزِد التكرارات مع ثبات الفورم. عندما تبلغ الحد الأعلى في كل المجموعات، زد الوزن 2.5–5% وارجع للحد الأدنى.";
   } else if(qLower.includes("إحماء")||qLower.includes("احماء")||qLower.includes("warm")){
    out="🔥 اعمل 5–8 دقائق حركة خفيفة، ثم مجموعتين أو 3 تمهيديتين للتمرين الأول بأوزان تصاعدية بدون الوصول للفشل. الإطالات الديناميكية قبل التمرين، والثابتة بعده إذا رغبت.";
+  } else if(muscleAnswer(qLower)){
+   out=muscleAnswer(qLower);
   } else if(qLower.includes("كرياتين")||qLower.includes("creatine")){
    out="🥄 الجرعة المعتادة 3–5 جم كرياتين مونوهيدرات يوميًا، والتوقيت أقل أهمية من الاستمرارية. اشرب ماءً كافيًا، واستشر طبيبًا إذا لديك مرض كلوي أو حالة طبية.";
   } else if(qLower.includes("سجل")||qLower.includes("أدائي")||qLower.includes("تقدمي")||qLower.includes("حلل")){
-   const sets=getSetLogs(),sessions=getWorkoutLog(),last=sets[sets.length-1];out=sets.length?`📊 قرأت سجلك المحلي: ${sessions.length} حصة و${sets.length} مجموعة. آخر مجموعة: ${last.exercise} — ${last.weight} كجم × ${last.reps} وRIR ${last.rir}. ${nextLoadSuggestion(last.exercise)}.\n\nإجراء مقترح: افتح تمرين اليوم وسجّل كل مجموعة حتى تصبح التوصية أدق.`:`📊 لا توجد مجموعات مسجلة بعد. افتح تمرين اليوم وسجّل الوزن والتكرارات وRIR؛ بعدها سأحلل الأداء الفعلي بدل الاعتماد على الملف فقط.`;
+   const sets=getSetLogs(),sessions=getWorkoutLog(),last=sets.filter(x=>!x.quick).pop();out=last?`📊 قرأت سجلك المحلي: ${sessions.length} حصة و${sets.length} مجموعة. آخر مجموعة: ${last.exercise} — ${last.weight} كجم × ${last.reps} وRIR ${last.rir}. ${nextLoadSuggestion(last.exercise)}.\n\nإجراء مقترح: افتح تمرين اليوم وسجّل كل مجموعة حتى تصبح التوصية أدق.`:`📊 لا توجد مجموعات مسجلة بعد. افتح تمرين اليوم وسجّل الوزن والتكرارات وRIR؛ بعدها سأحلل الأداء الفعلي بدل الاعتماد على الملف فقط.`;
   } else {
-   out=`🤖 لم أجد إجابة محلية مؤكدة لهذا السؤال. ما زال بإمكانك استخدام بياناتك الأساسية: ${r.calories} سعرة، ${r.protein} جم بروتين، ${r.waterLiters} لتر ماء يوميًا.\n\n${internetAllowed&&deviceOnline()?"يمكنك فتح بحث ويب خارجي؛ النتائج ليست جزءًا من التطبيق المحلي ويجب التحقق من مصدرها.":"البحث الخارجي غير متاح لأن الإنترنت مرفوض أو الجهاز غير متصل."}\n\n⚠️ لا تستخدم البحث بدل الطبيب في الألم، الإصابة، أو الحالات الطبية.`;
-   if(internetAllowed&&deviceOnline()) out+=`\n\nاضغط: «بحث على الويب» أسفل الإجابة.`;
+   out=`🤖 لم أجد إجابة محلية مؤكدة لهذا السؤال. ما زال بإمكانك استخدام بياناتك الأساسية: ${r.calories} سعرة، ${r.protein} جم بروتين، ${r.waterLiters} لتر ماء يوميًا.\n\nتقدر تبحث على الويب من الزر تحت، وراجع مصدر النتائج.\n\n⚠️ لا تستخدم البحث بدل الطبيب في الألم، الإصابة، أو الحالات الطبية.`;
   }
   answer.textContent=out;
   saveAIEntry(q,out);
   if(!out.includes("لم أجد إجابة محلية"))return;
-  if(internetAllowed&&deviceOnline()){const b=document.createElement("button");b.className="btn";b.style.marginTop="10px";b.textContent="بحث بمصادر موثوقة ↗";b.onclick=()=>openSearch(q+" fitness evidence based (site:who.int OR site:acsm.org OR site:nhs.uk)");answer.appendChild(b)}
+  {const b=document.createElement("button");b.className="btn";b.style.marginTop="10px";b.textContent="بحث بمصادر موثوقة ↗";b.onclick=()=>allowInternet()&&openSearch(q+" fitness evidence based (site:who.int OR site:acsm.org OR site:nhs.uk)");answer.appendChild(b)}
 }
 
 /* ===== v3 coaching, analytics, challenges and privacy ===== */
@@ -1009,54 +1029,97 @@ const EX_INFO={
 function exerciseInfo(x){return EX_INFO[x[3]]||EX_INFO.default}
 function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k)||"")||f}catch(e){return f}}
 function effectiveExercise(d,e,x){const c=getJSON("exerciseReplacements",{});return c[d+"-"+e]||x}
-function replaceExercise(d,e,current){const p=getProfile(),pain=(p&&p.injuries)||"";if(/ألم حاد|حاد|acute/i.test(pain)){alert("مع الألم الحاد لا يُنصح باختيار بديل تلقائي. أوقف الحركة واستشر مختصًا.");return}const pool=["Dumbbell Bench Press","Goblet Squat","Seated Cable Row","Lat Pulldown","Leg Curl","Cable Pull-Through","Push-Up","Machine Chest Press"];const name=prompt(`اكتب اسم البديل المناسب للأدوات المتاحة (${(p&&p.equipment)||"gym"}).\nاقتراحات: ${pool.join("، ")}`,pool.find(n=>n!==current)||"");if(!name)return;const old=getDays()[d].ex[e],c=getJSON("exerciseReplacements",{});c[d+"-"+e]=[name,"بديل مخصص",old[2],old[3],old[4]];localStorage.setItem("exerciseReplacements",JSON.stringify(c));renderDay(d);toast("تم استبدال التمرين محليًا")}
+function replaceExercise(d,e,current){const p=getProfile(),pain=(p&&p.injuries)||"";if(/ألم حاد|حاد|acute/i.test(pain)){alert("مع الألم الحاد لا يُنصح باختيار بديل تلقائي. أوقف الحركة واستشر مختصًا.");return}const pool=["Dumbbell Bench Press","Goblet Squat","Seated Cable Row","Lat Pulldown","Leg Curl","Cable Pull-Through","Push-Up","Machine Chest Press"];const name=prompt(`اكتب اسم البديل المناسب للأدوات المتاحة (${(p&&p.equipment)||"gym"}).\nاقتراحات: ${pool.join("، ")}`,pool.find(n=>n!==current)||"");if(!name)return;const old=getDays()[d].ex[e],c=getJSON("exerciseReplacements",{});c[d+"-"+e]=[name,"بديل مخصص",old[2],old[3],old[4],true];localStorage.setItem("exerciseReplacements",JSON.stringify(c));renderDay(d);toast("تم استبدال التمرين محليًا")}
 function getSetLogs(){return getJSON("setLogs",[])}
-function logSet(d,e,name){const w=parseFloat(document.getElementById(`sw-${d}-${e}`).value),reps=parseInt(document.getElementById(`sr-${d}-${e}`).value),rir=parseInt(document.getElementById(`srir-${d}-${e}`).value);if(!w||!reps||!Number.isFinite(rir))return alert("أدخل الوزن والتكرارات وRIR");const a=getSetLogs();a.push({date:new Date().toISOString(),day:d,exercise:name,weight:w,reps,rir,estimated1RM:Math.round(w*(1+reps/30)*10)/10});localStorage.setItem("setLogs",JSON.stringify(a));document.getElementById(`suggest-${d}-${e}`).textContent=nextLoadSuggestion(name);toast("تم تسجيل المجموعة ✅");updateNativeWidget()}
-function nextLoadSuggestion(name){const a=getSetLogs().filter(x=>x.exercise===name),last=a[a.length-1];if(!last)return "سجّل أول مجموعة ليظهر اقتراح الوزن القادم";if(last.rir>=2&&last.reps>=10)return `المقترح القادم: ${(last.weight*1.025).toFixed(1)} كجم (+2.5%)`;if(last.rir===0)return `حافظ على ${last.weight} كجم أو خفّض 2.5% حتى يثبت الفورم`;return `كرر ${last.weight} كجم وحاول زيادة تكرار واحد`}
+function logSet(d,e,name){const w=parseFloat(document.getElementById(`sw-${d}-${e}`).value),reps=parseInt(document.getElementById(`sr-${d}-${e}`).value),rir=parseInt(document.getElementById(`srir-${d}-${e}`).value);if(!(w>=0)||!(reps>0)||!(rir>=0&&rir<=5))return alert("أدخل الوزن (0 لو بوزن الجسم) والتكرارات وRIR من 0 إلى 5");const a=getSetLogs();a.push({date:new Date().toISOString(),day:d,exercise:name,weight:w,reps,rir,estimated1RM:Math.round(w*(1+reps/30)*10)/10});localStorage.setItem("setLogs",JSON.stringify(a));document.getElementById(`suggest-${d}-${e}`).textContent=nextLoadSuggestion(name);toast("تم تسجيل المجموعة ✅");updateNativeWidget()}
+function nextLoadSuggestion(name){const a=getSetLogs().filter(x=>x.exercise===name),last=a[a.length-1];if(!last)return "سجّل أول مجموعة ليظهر اقتراح الوزن القادم";if(!last.weight)return `المرة السابقة ${last.reps} تكرار. حاول زيادة تكرار واحد`;if(last.rir>=2&&last.reps>=10)return `المقترح القادم: ${Math.max(last.weight+1,Math.round(last.weight*1.025*2)/2)} كجم`;if(last.rir===0)return `حافظ على ${last.weight} كجم أو خفّض قليلًا حتى يثبت الفورم`;return `كرر ${last.weight} كجم وحاول زيادة تكرار واحد`}
 function showExerciseHistory(name){const a=getSetLogs().filter(x=>x.exercise===name).slice(-8);alert(a.length?a.map(x=>`${x.date.slice(0,10)} — ${x.weight}kg × ${x.reps}, RIR ${x.rir}, e1RM ${x.estimated1RM}`).join("\n"):"لا يوجد سجل بعد")}
 let onboardStep=0;
-function onboardMove(dir){if(dir>0&&onboardStep===0&&(!onName.value.trim()||!onAge.value||!onHeight.value||!onWeight.value))return alert("أكمل البيانات الأساسية");if(dir>0&&onboardStep===1){const g=onGender.value,days=g==="female"?3:5;onPreview.innerHTML=`<b>${g==="female"?"برنامج 3 أيام":"برنامج 5 أيام"}</b><br>${onExperience.options[onExperience.selectedIndex].text} • ${onEquipment.options[onEquipment.selectedIndex].text} • ${onDuration.value} دقيقة<br>${onInjuries.value?"⚠️ ستُحفظ ملاحظة الإصابة ويجب مراجعة مختص.":"لا توجد إصابات مسجلة"}<br>يمكن تعديل أيام الـ ${days} والتمارين لاحقًا.`}if(dir>0&&onboardStep===2){finishOnboarding();return}onboardStep=Math.max(0,Math.min(2,onboardStep+dir));document.querySelectorAll(".onboard-step").forEach((x,i)=>x.classList.toggle("on",i===onboardStep));document.querySelectorAll(".step-dot").forEach((x,i)=>x.classList.toggle("on",i<=onboardStep));onBack.style.display=onboardStep?"":"none";onNext.textContent=onboardStep===2?"اعتماد الخطة":"التالي"}
-function finishOnboarding(){const female=onGender.value==="female",p={name:onName.value.trim(),gender:onGender.value,goal:onGoal.value,age:+onAge.value,height:+onHeight.value,currentWeight:+onWeight.value,startingWeight:+onWeight.value,highestWeight:+onWeight.value,lowestWeight:+onWeight.value,experience:onExperience.value,equipment:onEquipment.value,sessionDuration:+onDuration.value,injuries:onInjuries.value.trim(),trainingDays:female?[0,3,5]:[0,1,2,4,5],trainingSystem:"iron"};localStorage.setItem("ironProfile",JSON.stringify(p));localStorage.setItem("onboardingDone","1");onboarding.classList.remove("open");updateProfileUI();renderTabs();renderDay(0);showScreen("workout");toast("تم اعتماد خطتك ✅")}
+function onboardMove(dir){if(dir>0&&onboardStep===0&&(!onName.value.trim()||!onAge.value||!onHeight.value||!onWeight.value))return alert("أكمل البيانات الأساسية");if(dir>0&&onboardStep===0&&!validBody(+onAge.value,+onHeight.value,+onWeight.value))return;if(dir>0&&onboardStep===1){const g=onGender.value,days=g==="female"?3:5;onPreview.innerHTML=`<b>${g==="female"?"برنامج 3 أيام":"برنامج 5 أيام"}</b><br>${onExperience.options[onExperience.selectedIndex].text} • ${onEquipment.options[onEquipment.selectedIndex].text} • ${onDuration.value} دقيقة<br>${onInjuries.value?"⚠️ ستُحفظ ملاحظة الإصابة ويجب مراجعة مختص.":"لا توجد إصابات مسجلة"}<br>يمكن تعديل أيام الـ ${days} والتمارين لاحقًا.`}if(dir>0&&onboardStep===2){finishOnboarding();return}onboardStep=Math.max(0,Math.min(2,onboardStep+dir));document.querySelectorAll(".onboard-step").forEach((x,i)=>x.classList.toggle("on",i===onboardStep));document.querySelectorAll(".step-dot").forEach((x,i)=>x.classList.toggle("on",i<=onboardStep));onBack.style.display=onboardStep?"":"none";onNext.textContent=onboardStep===2?"اعتماد الخطة":"التالي"}
+function finishOnboarding(){const female=onGender.value==="female",p={name:onName.value.trim(),gender:onGender.value,goal:onGoal.value,age:+onAge.value,height:+onHeight.value,currentWeight:+onWeight.value,startingWeight:+onWeight.value,highestWeight:+onWeight.value,lowestWeight:+onWeight.value,experience:onExperience.value,equipment:onEquipment.value,sessionDuration:+onDuration.value,injuries:onInjuries.value.trim(),trainingDays:female?[0,3,5]:[0,1,2,4,5],trainingSystem:"iron"};localStorage.setItem("ironProfile",JSON.stringify(p));localStorage.setItem("onboardingDone","1");onboarding.classList.remove("open");updateProfileUI();renderWeights();renderTabs();renderDay(todayIndex());showScreen("workout");toast("تم اعتماد خطتك ✅")}
 function renderWeeklyReport(){const el=document.getElementById("weeklyReport");if(!el)return;const cutoff=Date.now()-7*864e5,logs=getWorkoutLog().filter(x=>new Date(x.date).getTime()>cutoff),sets=getSetLogs().filter(x=>new Date(x.date).getTime()>cutoff),weights=getWeights(),nutrition=getJSON("nutritionLog",[]).filter(x=>new Date(x.date).getTime()>cutoff),sleep=getJSON("sleepLog",[]).filter(x=>new Date(x.date).getTime()>cutoff);const latest=weights[weights.length-1];el.innerHTML=`<div class="metric-grid"><div class="stat"><b>${logs.length}</b><span>حصص مكتملة</span></div><div class="stat"><b>${sets.length}</b><span>مجموعات مسجلة</span></div><div class="stat"><b>${latest?latest.value:"--"}</b><span>الوزن الحالي</span></div><div class="stat"><b>${nutrition.length}/7</b><span>التزام الوجبات</span></div></div><div class="insight">النوم: ${sleep.length?Math.round(sleep.reduce((s,x)=>s+x.hours,0)/sleep.length*10)/10+" ساعة":"غير مسجل"}. ${logs.length>=3?"أسبوع قوي؛ استمر مع يوم تعافٍ مرن.":"ابدأ بحصة قصيرة اليوم للحفاظ على الاستمرارية."}</div>`}
 function logSleep(){const h=parseFloat(sleepHours.value);if(!h||h>16)return alert("أدخل عدد ساعات صحيح");const a=getJSON("sleepLog",[]);a.push({date:new Date().toISOString(),hours:h});localStorage.setItem("sleepLog",JSON.stringify(a.slice(-60)));sleepHours.value="";renderWeeklyReport();toast("تم تسجيل النوم")}
-function flexStreak(){const log=getCompletionLog(),days=Object.keys(log).filter(k=>log[k]),now=new Date();let weeks=0;for(let w=0;w<12;w++){let n=0;for(let d=0;d<7;d++){const x=new Date(now);x.setDate(now.getDate()-w*7-d);if(log[x.toISOString().slice(0,10)])n++}if(n>=Math.min(3,selectedTrainingDays().length))weeks++;else if(w>0)break}return weeks}
+function flexStreak(){const log=getCompletionLog(),days=Object.keys(log).filter(k=>log[k]),now=new Date();let weeks=0;for(let w=0;w<12;w++){let n=0;for(let d=0;d<7;d++){const x=new Date(now);x.setDate(now.getDate()-w*7-d);if(log[dateKey(x)])n++}if(n>=Math.min(3,selectedTrainingDays().length))weeks++;else if(w>0)break}return weeks}
 function startChallenge(days){localStorage.setItem("challenge",JSON.stringify({days,start:new Date().toISOString(),code:"IRON-"+days+"-"+Math.random().toString(36).slice(2,7).toUpperCase()}));renderChallenge();toast("بدأ التحدي 🔥")}
 function renderChallenge(){const c=getJSON("challenge",null),v=document.getElementById("challengeView");if(!v)return;if(!c){v.textContent="اختر تحديًا لبناء الالتزام.";return}const done=Math.min(c.days,Math.floor((Date.now()-new Date(c.start))/864e5)+1);challengePill.textContent=`${done}/${c.days}`;v.textContent=`اليوم ${done} من ${c.days} • كود الدعوة: ${c.code}`}
-function shareChallenge(){const c=getJSON("challenge",null);shareText(c?`انضم لتحدي IRON ASCENT بكود ${c.code}`:"ابدأ تحديًا أولًا")}
+function shareChallenge(){const c=getJSON("challenge",null);if(!c)return alert("ابدأ تحديًا أولًا");shareText(`انضم لتحدي IRON ASCENT بكود ${c.code}`)}
 function applyReferral(){const code=referralCode.value.trim().toUpperCase();if(!/^IRON-(7|30)-[A-Z0-9]{5}$/.test(code))return alert("كود الدعوة غير صحيح");localStorage.setItem("referral",code);document.documentElement.style.setProperty("--accent","#a76bff");toast("تم فتح Purple Theme بدون تقييد الميزات الأساسية 🎨")}
-function shareProgress(){const p=getProfile(),hide=confirm("إخفاء الوزن من بطاقة المشاركة؟"),txt=`🔥 IRON ASCENT\n${p.name} • ${getWorkoutLog().length} حصة • ${flexStreak()} أسبوع التزام${hide?"":` • ${p.currentWeight} كجم`}\n#IronAscent`;shareText(txt)}
-function shareText(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(typeof AndroidBridge!=="undefined")AndroidBridge.shareText(t);else navigator.clipboard.writeText(t);toast("بطاقة المشاركة جاهزة")}
-function addWater(){const k=new Date().toISOString().slice(0,10),a=getJSON("waterLog",{});a[k]=(a[k]||0)+1;localStorage.setItem("waterLog",JSON.stringify(a));renderNutritionDaily()}
-function logMealCompliance(){const a=getJSON("nutritionLog",[]),k=new Date().toISOString().slice(0,10);if(!a.some(x=>x.date===k))a.push({date:k,ok:true});localStorage.setItem("nutritionLog",JSON.stringify(a));renderNutritionDaily();toast("تم تسجيل الالتزام")}
-function renderNutritionDaily(){const k=new Date().toISOString().slice(0,10),cups=getJSON("waterLog",{})[k]||0;if(document.getElementById("waterPill"))waterPill.textContent=cups+" كوب";if(document.getElementById("nutritionDaily"))nutritionDaily.textContent=`الماء اليوم: ${cups} أكواب • الوجبات: ${getJSON("nutritionLog",[]).some(x=>x.date===k)?"مسجلة ✅":"لم تُسجل"}`}
+function shareProgress(){const p=getProfile();if(!p)return alert("جهّز ملفك الشخصي أولًا");const hide=confirm("إخفاء الوزن من بطاقة المشاركة؟"),txt=`🔥 IRON ASCENT\n${p.name} • ${getWorkoutLog().length} حصة • ${flexStreak()} أسبوع التزام${hide?"":` • ${p.currentWeight} كجم`}\n#IronAscent`;shareText(txt)}
+function shareText(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(typeof AndroidBridge!=="undefined")AndroidBridge.shareText(t);else navigator.clipboard.writeText(t).then(()=>toast("تم نسخ النص"))}
+function addWater(){const k=dateKey(),a=getJSON("waterLog",{});a[k]=(a[k]||0)+1;localStorage.setItem("waterLog",JSON.stringify(a));renderNutritionDaily()}
+function logMealCompliance(){const a=getJSON("nutritionLog",[]),k=dateKey();if(!a.some(x=>x.date===k))a.push({date:k,ok:true});localStorage.setItem("nutritionLog",JSON.stringify(a));renderNutritionDaily();toast("تم تسجيل الالتزام")}
+function renderNutritionDaily(){const k=dateKey(),cups=getJSON("waterLog",{})[k]||0;if(document.getElementById("waterPill"))waterPill.textContent=cups+" كوب";if(document.getElementById("nutritionDaily"))nutritionDaily.textContent=`الماء اليوم: ${cups} أكواب • الوجبات: ${getJSON("nutritionLog",[]).some(x=>x.date===k)?"مسجلة ✅":"لم تُسجل"}`}
 function buildShoppingList(){shoppingList.innerHTML="<ul><li>30 بيضة + فول/عدس</li><li>2–3 كجم دجاج أو بديله الاقتصادي</li><li>تونة وجبن قريش وزبادي</li><li>أرز، شوفان، بطاطس وعيش</li><li>خضار موسمي وفاكهة</li><li>زيت زيتون أو مكسرات حسب الهدف</li></ul>"}
 function saveMacroTargets(){const m={calories:+macroCalories.value,protein:+macroProtein.value,carbs:+macroCarbs.value,fat:+macroFat.value};if(!m.calories||!m.protein)return alert("أدخل السعرات والبروتين على الأقل");localStorage.setItem("macroTargets",JSON.stringify(m));toast("تم حفظ هدف الماكروز")}
-function drawProgressChart(){const c=document.getElementById("progressChart");if(!c)return;const dpr=devicePixelRatio||1,w=c.clientWidth,h=190;c.width=w*dpr;c.height=h*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,w,h);const all=[{name:"الوزن",color:"#39d98a",a:getWeights().slice(-12).map(v=>+v.value)},{name:"القوة e1RM",color:"#ff7a18",a:getSetLogs().slice(-12).map(v=>v.estimated1RM)},{name:"الدهون %",color:"#a76bff",a:getJSON("bodyFatLog",[]).slice(-12).map(v=>v.value)}];all.forEach((s,si)=>{if(!s.a.length)return;const min=Math.min(...s.a),max=Math.max(...s.a);x.strokeStyle=s.color;x.lineWidth=2.5;x.beginPath();s.a.forEach((v,i)=>{const px=15+i*(w-30)/Math.max(1,s.a.length-1),py=h-25-(v-min)/(max-min||1)*(h-55);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.fillStyle=s.color;x.font="11px sans-serif";x.fillText(s.name,12+si*85,16)});if(!all.some(s=>s.a.length)){x.fillStyle="#9eabb9";x.fillText("سجّل بيانات لعرض الرسم",12,30)}}
+function drawProgressChart(){const c=document.getElementById("progressChart");if(!c)return;const dpr=devicePixelRatio||1,w=c.clientWidth,h=190;c.width=w*dpr;c.height=h*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,w,h);const lifts=getSetLogs().filter(v=>v.estimated1RM>0),lift=lifts.length?lifts[lifts.length-1].exercise:"";const all=[{name:"الوزن",color:"#39d98a",a:getWeights().slice(-12).map(v=>+v.value)},{name:"قوة "+lift,color:"#ff7a18",a:lifts.filter(v=>v.exercise===lift).slice(-12).map(v=>v.estimated1RM)},{name:"الدهون %",color:"#a76bff",a:getJSON("bodyFatLog",[]).slice(-12).map(v=>v.value)}];all.forEach((s,si)=>{if(!s.a.length)return;const min=Math.min(...s.a),max=Math.max(...s.a);x.strokeStyle=s.color;x.lineWidth=2.5;x.beginPath();s.a.forEach((v,i)=>{const px=15+i*(w-30)/Math.max(1,s.a.length-1),py=h-25-(v-min)/(max-min||1)*(h-55);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.fillStyle=s.color;x.font="11px sans-serif";x.textAlign=si===1?"center":si?"right":"right";x.fillText(s.name,si===1?w/2:si?w-12:70,16)});if(!all.some(s=>s.a.length)){x.fillStyle="#9eabb9";x.fillText("سجّل بيانات لعرض الرسم",12,30)}}
 function logBodyFat(){const v=parseFloat(bodyFatLogValue.value);if(!v||v>75)return alert("أدخل نسبة دهون صحيحة");const a=getJSON("bodyFatLog",[]);a.push({date:new Date().toISOString(),value:v});localStorage.setItem("bodyFatLog",JSON.stringify(a.slice(-60)));bodyFatLogValue.value="";drawProgressChart();toast("تم تسجيل نسبة الدهون")}
-function saveProgressPhoto(input){const f=input.files&&input.files[0];if(!f)return;if(f.size>6e6)return alert("اختر صورة أقل من 6MB");const img=new Image(),r=new FileReader();r.onload=()=>img.src=r.result;img.onload=()=>{const c=document.createElement("canvas"),max=640,s=Math.min(1,max/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);const a=getJSON("progressPhotos",[]);a.push({date:new Date().toISOString().slice(0,10),data:c.toDataURL("image/jpeg",.72)});while(a.length>6)a.shift();try{localStorage.setItem("progressPhotos",JSON.stringify(a));renderProgressPhotos()}catch(e){alert("مساحة التخزين المحلية ممتلئة")}};r.readAsDataURL(f)}
-function renderProgressPhotos(){const el=document.getElementById("progressPhotos");if(el)el.innerHTML=getJSON("progressPhotos",[]).map(x=>`<img src="${x.data}" alt="Progress ${x.date}" title="${x.date}">`).join("")}
+function saveProgressPhoto(input){const f=input.files&&input.files[0];if(!f)return;input.value="";const img=new Image(),r=new FileReader();r.onload=()=>img.src=r.result;img.onerror=()=>alert("تعذر فتح الصورة");img.onload=()=>{const c=document.createElement("canvas"),max=640,s=Math.min(1,max/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);const a=getJSON("progressPhotos",[]);a.push({date:dateKey(),data:c.toDataURL("image/jpeg",.72)});if(a.length>6&&!confirm("الحد الأقصى 6 صور. حذف أقدم صورة وإضافة الجديدة؟"))return;while(a.length>6)a.shift();try{localStorage.setItem("progressPhotos",JSON.stringify(a));renderProgressPhotos()}catch(e){alert("مساحة التخزين المحلية ممتلئة")}};r.readAsDataURL(f)}
+function renderProgressPhotos(){const el=document.getElementById("progressPhotos");if(el)el.innerHTML=getJSON("progressPhotos",[]).map((x,i)=>`<figure><img src="${x.data}" alt="صورة ${x.date}"><figcaption class="note">${x.date} <button class="tinybtn" onclick="deleteProgressPhoto(${i})">حذف</button></figcaption></figure>`).join("")}
+function deleteProgressPhoto(i){if(!confirm("حذف الصورة؟"))return;const a=getJSON("progressPhotos",[]);a.splice(i,1);localStorage.setItem("progressPhotos",JSON.stringify(a));renderProgressPhotos()}
 function saveAIEntry(q,a){const h=getJSON("aiHistory",[]);h.push({at:new Date().toISOString(),q,a});while(h.length>30)h.shift();localStorage.setItem("aiHistory",JSON.stringify(h))}
 function renderAIHistory(){aiHistory.innerHTML=getJSON("aiHistory",[]).slice(-8).reverse().map(x=>`<div class="insight"><b>${escapeHtml(x.q)}</b><br>${escapeHtml(x.a.slice(0,180))}</div>`).join("")||"لا توجد محادثات"}
 function clearAIHistory(){localStorage.removeItem("aiHistory");renderAIHistory()}
-async function exportBackup(){const pass=prompt("اكتب كلمة مرور لتشفير النسخة (6 أحرف على الأقل)");if(!pass||pass.length<6)return;const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!=="internetAllowed")data[k]=localStorage.getItem(k)}const enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]),key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data))),pack=btoa(JSON.stringify({v:1,s:[...salt],i:[...iv],d:[...new Uint8Array(cipher)]}));shareText("IRONASCENT-BACKUP:"+pack)}
-async function importBackupPrompt(){const raw=prompt("الصق النسخة المشفرة"),pass=prompt("كلمة المرور");if(!raw||!pass)return;try{const o=JSON.parse(atob(raw.replace("IRONASCENT-BACKUP:",""))),enc=new TextEncoder(),base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]),key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:new Uint8Array(o.s),iterations:120000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]),plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(o.i)},key,new Uint8Array(o.d)),data=JSON.parse(new TextDecoder().decode(plain));Object.entries(data).forEach(([k,v])=>localStorage.setItem(k,v));location.reload()}catch(e){alert("النسخة أو كلمة المرور غير صحيحة")}}
+/* Backup file: AES-GCM with a key made from the password (PBKDF2) */
+const BACKUP_TAG="IRONASCENT-BACKUP:";
+function toBase64(bytes){let t="";for(let i=0;i<bytes.length;i+=8192)t+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(t)}
+function fromBase64(text){return Uint8Array.from(atob(text),c=>c.charCodeAt(0))}
+async function backupKey(password,salt,iterations,use){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,[use])}
+async function encryptBackup(data,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),n=600000,key=await backupKey(password,salt,n,"encrypt"),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(data)));return BACKUP_TAG+btoa(JSON.stringify({v:2,n,s:toBase64(salt),i:toBase64(iv),d:toBase64(new Uint8Array(cipher))}))}
+async function decryptBackup(text,password){
+ const o=JSON.parse(atob(text.trim().replace(BACKUP_TAG,""))),bytes=v=>o.v===2?fromBase64(v):new Uint8Array(v); // v1 is the format of version 3.0
+ const key=await backupKey(password,bytes(o.s),o.v===2?o.n:120000,"decrypt");
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(o.i)},key,bytes(o.d))));
+}
+async function exportBackup(){
+ const password=prompt("اكتب كلمة مرور لتشفير النسخة (8 أحرف على الأقل). لو نسيتها مش هتقدر تسترجع النسخة.");
+ if(password===null)return;
+ if(password.length<8)return alert("كلمة المرور لازم تكون 8 أحرف على الأقل");
+ const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);data[k]=localStorage.getItem(k)}
+ toast("جاري تجهيز النسخة...");
+ const text=await encryptBackup(data,password),name=`iron-ascent-${dateKey()}.backup`;
+ if(typeof AndroidBridge!=="undefined"){AndroidBridge.saveBackup(name,text);return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click();onBackupResult("saved");
+}
+function onBackupResult(result){if(result==="saved")toast("تم حفظ النسخة ✅");else if(result==="failed")alert("لم يتم حفظ النسخة. جرّب مكانًا آخر أو راجع المساحة المتاحة.")}
+async function importBackup(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const text=await file.text();input.value="";
+ const password=prompt("كلمة مرور النسخة");if(!password)return;
+ let data;try{data=await decryptBackup(text,password)}catch(e){alert("النسخة أو كلمة المرور غير صحيحة");return}
+ if(!confirm("استرجاع النسخة هيستبدل كل البيانات الحالية. تكمل؟"))return;
+ localStorage.clear();Object.entries(data).forEach(([k,v])=>localStorage.setItem(k,v));location.reload();
+}
 function deleteAllData(){if(confirm("حذف كل البيانات والصور والتنبيهات نهائيًا من هذا الجهاز؟")&&confirm("تأكيد أخير: لا يمكن التراجع.")){localStorage.clear();if(typeof AndroidBridge!=="undefined")AndroidBridge.clearAllNativeData();location.reload()}}
 function setAppLanguage(v){localStorage.setItem("appLanguage",v);document.documentElement.lang=v==="en"?"en":"ar";document.documentElement.dir=v==="en"?"ltr":"rtl";const labels=v==="en"?["Workout","Nutrition","Progress","AI","Profile"]:v==="ar"?["التمارين","التغذية","التقدم","الذكاء","الملف"]:["البرنامج","الأكل","الوزن","AI","حسابي"];document.querySelectorAll(".navbtn .lbl").forEach((x,i)=>x.textContent=labels[i]);const title=document.querySelector(".profile-title");if(title)title.textContent=v==="en"?"👋 Welcome to IRON ASCENT":v==="ar"?"👋 أهلًا بك في IRON ASCENT":"👋 أهلاً بك في IRON ASCENT"}
-function updateNativeWidget(){if(typeof AndroidBridge!=="undefined"){const d=getDays()[currentDayIndex]||{},done=dayCheckedCount(currentDayIndex);AndroidBridge.updateWidget(d.title||"IRON ASCENT",done.done+"/"+done.total)}}
+function updateNativeWidget(){if(typeof AndroidBridge==="undefined")return;const c=dayCheckedCount(todayIndex());AndroidBridge.updateWidget(JSON.stringify(getDays().map(d=>d.title)),dateKey(),c.total?`${c.done}/${c.total} تمارين`:"يوم راحة 💤")}
+// Android back button: returns true if the app handled it
+function onAndroidBack(){
+ if(document.getElementById("lightbox").classList.contains("open")){closeLightbox();return true}
+ if(onboarding.classList.contains("open")){if(!onboardStep)return false;onboardMove(-1);return true}
+ if(!document.getElementById("screen-workout").classList.contains("active")){showScreen("workout");return true}
+ return false;
+}
 function importQuickSets(){if(typeof AndroidBridge==="undefined"||!AndroidBridge.consumeQuickSets)return;const n=AndroidBridge.consumeQuickSets();if(n>0){const a=getSetLogs();for(let i=0;i<n;i++)a.push({date:new Date().toISOString(),day:currentDayIndex,exercise:"Quick set from notification",weight:0,reps:0,rir:0,estimated1RM:0,quick:true});localStorage.setItem("setLogs",JSON.stringify(a));toast(`تم استيراد ${n} مجموعة من الإشعار`)}}
 
-let internetAllowed=false;
+let internetAllowed=localStorage.getItem("internetAllowed")==="1";
 function deviceOnline(){try{return typeof AndroidBridge!=="undefined"?AndroidBridge.isOnline():navigator.onLine}catch(e){return navigator.onLine}}
 function openSearch(q){if(typeof AndroidBridge!=="undefined")AndroidBridge.openWebSearch(q);else window.open("https://duckduckgo.com/?q="+encodeURIComponent(q),"_blank","noopener")}
-function askInternetPreference(){internetAllowed=confirm("هل تسمح للتطبيق باستخدام الإنترنت هذه المرة لتحميل/البحث عن فيديوهات التمارين وإجابات AI غير المتوفرة محليًا؟\n\nAllow internet this session for exercise videos and AI web search?\n\nيمكنك اختيار إلغاء ليعمل التطبيق Offline فقط.");const online=internetAllowed&&deviceOnline();const badge=document.getElementById("netBadge");badge.textContent=online?"ONLINE ALLOWED":"OFFLINE";badge.style.color=online?"#39d98a":"#ffca67";document.getElementById("aiNetState").textContent=online?"🌐 الإنترنت مسموح لهذه الجلسة. البحث الخارجي يفتح في المتصفح عند الحاجة.":internetAllowed?"⚠️ سمحت بالإنترنت لكن الجهاز غير متصل حاليًا.":"🔒 وضع Offline لهذه الجلسة؛ لن يُفتح بحث أو فيديو خارجي."}
+function setInternetAllowed(on){internetAllowed=on;localStorage.setItem("internetAllowed",on?"1":"0");updateInternetUI()}
+function allowInternet(){
+ if(!internetAllowed){if(!confirm("هيتفتح بحث خارجي في المتصفح. تسمح بده؟ تقدر تغيّر الاختيار من صفحة حسابي."))return false;setInternetAllowed(true)}
+ if(!deviceOnline()){alert("لا يوجد اتصال إنترنت حاليًا.");return false}
+ return true;
+}
+function updateInternetUI(){document.getElementById("internetToggle").checked=internetAllowed;document.getElementById("netBadge").textContent=internetAllowed?"OFFLINE + WEB":"OFFLINE";document.getElementById("aiNetState").textContent=internetAllowed?"🌐 البحث الخارجي مسموح، ويفتح في المتصفح لما تضغط عليه.":"🔒 كل الإجابات محلية. البحث الخارجي مقفول، وتقدر تفتحه من صفحة حسابي."}
 
-document.getElementById("wdate").value=new Date().toISOString().slice(0,10);
-renderTrainingDaysPicker();renderTabs();renderMeals();updateClock();setInterval(updateClock,30000);renderAIChips();askInternetPreference();
+document.getElementById("wdate").value=dateKey();
+renderTrainingDaysPicker();renderTabs();renderMeals();updateClock();setInterval(updateClock,30000);renderAIChips();updateInternetUI();
 if(!getProfile()){showScreen("profile");document.getElementById("onboarding").classList.add("open");}else{updateProfileUI();renderWeights();renderTabs();showScreen("workout");}
-const dayMap=[1,2,3,4,5,6,0];renderDay(dayMap[new Date().getDay()]);
+renderDay(todayIndex());
 updateStreakUI();
 renderWorkoutLog();
 importQuickSets();
+syncReminders();updateNativeWidget();keepScreenOn(!!getActiveSession());
 renderNutritionDaily();renderChallenge();renderProgressPhotos();
 const savedLang=localStorage.getItem("appLanguage")||"egy";document.getElementById("appLanguage").value=savedLang;setAppLanguage(savedLang);
 if(localStorage.getItem("referral"))document.documentElement.style.setProperty("--accent","#a76bff");

@@ -1,9 +1,8 @@
 # Local exercise videos
 
-Add licensed, short H.264/AAC MP4 clips here. The filename must match the exercise slug used in `index.html`, for example:
+No videos are included. To add one:
 
-- `barbell-bench-press.mp4`
-- `wide-grip-lat-pulldown.mp4`
-- `hip-thrust.mp4`
+1. Put a short H.264 MP4 here, with the exercise slug as its name, for example `barbell-bench-press.mp4`. Use only videos that you have the right to share.
+2. Add the slug to `LOCAL_VIDEOS` in `index.html`.
 
-The app tries the local video first. If it is absent or cannot be decoded, it automatically shows the bundled exercise illustration/photo. No remote video is loaded silently; web video search is only opened after the user allows internet access for the current app session.
+All other exercises show a picture.
